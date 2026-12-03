@@ -172,7 +172,7 @@
     </header>
     <main class="guide-body" id="day1-start">
       <h2 class="guide-heading" data-t="heading">Беренче көн</h2>
-      <div class="day-part-tabs" role="group" aria-label="Части первого дня"><a href="?part=purification&amp;lang=tt&amp;v=95ab032cc267#day1-start" data-part="purification"><b>1</b><span>Пакьләнү</span><i class="part-arrow" aria-hidden="true">›</i></a><a href="?part=prayer&amp;lang=tt&amp;v=95ab032cc267#day1-start" data-part="prayer" aria-current="page"><b>2</b><span>Ике рәкәгатьле намазга күчәбез</span><i class="part-arrow" aria-hidden="true">›</i></a></div>
+      <div class="day-part-tabs" role="group" aria-label="Части первого дня"><a href="?part=purification&amp;lang=tt&amp;v=aade93eb6ca9#day1-start" data-part="purification"><b>1</b><span>Пакьләнү</span><i class="part-arrow" aria-hidden="true">›</i></a><a href="?part=prayer&amp;lang=tt&amp;v=aade93eb6ca9#day1-start" data-part="prayer" aria-current="page"><b>2</b><span>Ике рәкәгатьле намазга күчәбез</span><i class="part-arrow" aria-hidden="true">›</i></a></div>
       <div data-part-panel="purification" hidden>
       <p class="guide-intro" data-t="intro">Беренче өлеш · Намаз өчен пакьләнү</p>
       <div class="purpose-card"><p data-t="purposeWhy">«Тәһарәтсез кешенең намазын Аллаһ кабул итми, ул тәһарәт алганга кадәр».</p><small class="quote-source" data-t="quoteSource">Бохари, Мөслим · «Азбука фикха», 32 нче бит</small><p data-t="purposeWays">Пакьләнүнең төрләре: тәһарәт алу (вуду), госел (коену), тәяммүм (туфрак белән мәсех кылу).</p></div>
@@ -180,7 +180,7 @@
       <h3 class="section-title" data-t="section">Пакьләнү</h3>
       <div class="kind-tabs" role="group" aria-label="Виды очищения / Пакьләнү төрләре"><button type="button" data-kind="wudu" aria-pressed="true">Тәһарәт</button><button type="button" data-kind="ghusl" aria-pressed="false">Госел</button><button type="button" data-kind="tayammum" aria-pressed="false">Тәяммүм</button></div>
       <div id="guide-detail" aria-live="polite"></div>
-      <a href="?part=prayer&amp;lang=tt&amp;v=95ab032cc267#day1-start" class="part-next" data-open-prayer>2 · Ике рәкәгатьле намаз ›</a>
+      <a href="?part=prayer&amp;lang=tt&amp;v=aade93eb6ca9#day1-start" class="part-next" data-open-prayer>2 · Ике рәкәгатьле намаз ›</a>
       </div>
       <div data-part-panel="prayer">
         <p class="guide-intro" data-prayer-t="intro">Икенче өлеш · Ике рәкәгатьле намаз</p>
@@ -205,7 +205,7 @@
           <p class="reader-caption" data-prayer-t="readerCaption">Зурайту өчен «+» басыгыз. Уку өчен битне бармак белән күчерергә мөмкин.</p>
           <div class="reader-nav"><button type="button" data-leaf-prev>‹ <span data-prayer-t="prev">Алдагы бит</span></button><button type="button" data-leaf-next><span data-prayer-t="next">Киләсе бит</span> ›</button></div>
         </div>
-        <a href="?part=purification&amp;lang=tt&amp;v=95ab032cc267#day1-start" class="part-next" data-open-purification>← <span data-prayer-t="back">Беренче өлешкә — пакьләнүгә</span></a>
+        <a href="?part=purification&amp;lang=tt&amp;v=aade93eb6ca9#day1-start" class="part-next" data-open-purification>← <span data-prayer-t="back">Беренче өлешкә — пакьләнүгә</span></a>
       </div>
     </main>
   </div>
@@ -339,7 +339,7 @@
   };
   const saved=window.openai?.widgetState?.privateContent;
   const params=new URLSearchParams(window.location.search);
-  const pageVersion='95ab032cc267';
+  const pageVersion='aade93eb6ca9';
   const requestedPart=params.get('part');
   let language=params.get('lang')==='ru'?'ru':saved?.language==='ru'?'ru':'tt', kind=['wudu','ghusl','tayammum'].includes(saved?.kind)?saved.kind:'wudu';
   const defaultPart=['purification','prayer'].includes(requestedPart)?requestedPart:root.dataset.defaultPart;
@@ -423,7 +423,19 @@
   root.querySelector('[data-leaf-prev]').addEventListener('click',()=>{if(leaf>0){leaf--;zoom=1;renderLeaf();save();root.querySelector('#prayer-reader').scrollIntoView({block:'start'});}});
   root.querySelector('[data-leaf-next]').addEventListener('click',()=>{if(leaf<6){leaf++;zoom=1;renderLeaf();save();root.querySelector('#prayer-reader').scrollIntoView({block:'start'});}});
   root.querySelectorAll('[data-zoom]').forEach(button=>button.addEventListener('click',()=>{zoom=Math.min(3,Math.max(1,zoom+(button.dataset.zoom==='in'?.5:-.5)));renderLeaf();}));
-  window.addEventListener('openai:set_globals',event=>{const next=event.detail?.globals?.widgetState?.privateContent;if(next){language=next.language==='ru'?'ru':'tt';kind=['wudu','ghusl','tayammum'].includes(next.kind)?next.kind:'wudu';part=['purification','prayer'].includes(next.part)?next.part:defaultPart;leaf=Number.isInteger(next.leaf)&&next.leaf>=0&&next.leaf<=6?next.leaf:0;draw();}});
+  window.addEventListener('openai:set_globals',event=>{
+    const next=event.detail?.globals?.widgetState?.privateContent;
+    if(!next) return;
+    const currentParams=new URLSearchParams(window.location.search);
+    const urlLanguage=currentParams.get('lang');
+    const urlPart=currentParams.get('part');
+    language=['tt','ru'].includes(urlLanguage)?urlLanguage:next.language==='ru'?'ru':'tt';
+    kind=['wudu','ghusl','tayammum'].includes(next.kind)?next.kind:'wudu';
+    // A link chosen by the reader takes priority over an older saved widget state.
+    part=['purification','prayer'].includes(urlPart)?urlPart:['purification','prayer'].includes(next.part)?next.part:defaultPart;
+    leaf=Number.isInteger(next.leaf)&&next.leaf>=0&&next.leaf<=6?next.leaf:0;
+    draw();
+  });
   draw();
 })();
 </script>
