@@ -39,7 +39,8 @@
   .guide-intro { margin:0 0 23px; line-height:1.4; max-width:690px; font-size:21px; font-weight:700; }
   .purpose-card { margin:0 0 24px; padding:19px 20px; border:2px solid #dbb66b; border-left:8px solid #bd4960; border-radius:16px; background:linear-gradient(135deg,#fff9e9,#ffffff); box-shadow:0 5px 0 #b99b6390; }
   .purpose-card p { margin:0; font-size:20px; font-weight:800; line-height:1.42; }
-  .purpose-card p + p { margin-top:12px; padding-top:12px; border-top:2px solid #e7d7b1; color:#075f69; }
+  .purpose-card p:last-child { margin-top:12px; padding-top:12px; border-top:2px solid #e7d7b1; color:#075f69; }
+  .quote-source { display:block; margin-top:9px; color:#47616a; font-size:15px; font-weight:750; }
   .section-number { display:inline-block; color:#fff; background:#b34555; border-radius:99px; padding:4px 13px; font-weight:800; font-size:16px; margin:0 0 9px; }
   .section-title { margin:0 0 18px; font:700 clamp(31px,4vw,39px)/1.12 Georgia,serif; }
   .kind-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:22px; }
@@ -96,11 +97,31 @@
   .next-links small { color:#934455; font-size:14px; font-weight:800; }
   .next-links .next-arrow { flex:0 0 31px; width:31px; height:31px; display:grid; place-items:center; border-radius:9px; background:#b34555; color:#fff; font-size:26px; font-weight:900; line-height:1; }
   .day-part-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:18px 0 25px; }
-  .day-part-tabs button { min-height:70px; padding:12px 13px; border:2px solid #78bdb7; border-radius:17px; background:#fffefa; color:var(--ink); text-align:left; font-size:17px; font-weight:850; line-height:1.2; box-shadow:0 5px 0 #519a9466; }
+  .day-part-tabs button { display:flex; align-items:center; gap:7px; min-height:82px; padding:12px 13px; border:2px solid #78bdb7; border-radius:17px; background:#fffefa; color:var(--ink); text-align:left; font-size:17px; font-weight:850; line-height:1.2; box-shadow:0 5px 0 #519a9466; touch-action:manipulation; }
   .day-part-tabs button[aria-pressed='true'] { background:linear-gradient(110deg,#086b72,#11a6a1); border-color:#07565f; color:#fff; box-shadow:0 5px 0 #07565f; }
-  .day-part-tabs b { display:inline-grid; place-items:center; width:33px; height:33px; margin-right:7px; border-radius:10px; background:#e8bf69; color:#153c44; }
+  .day-part-tabs b { display:inline-grid; flex:0 0 33px; place-items:center; width:33px; height:33px; border-radius:10px; background:#e8bf69; color:#153c44; }
+  .day-part-tabs .part-arrow { margin-left:auto; font-size:25px; line-height:1; }
   [data-part-panel][hidden] { display:none !important; }
   .prayer-lead { margin:0 0 19px; padding:17px 18px; border-left:7px solid #b7475f; border-radius:14px; background:#fff9e9; font-size:18px; font-weight:750; line-height:1.4; }
+  .prayer-lead p { margin:0; }
+  .prayer-lead p + p { margin-top:13px; }
+  .movement-section { margin:23px 0 27px; }
+  .movement-heading { margin:0 0 12px; font:700 clamp(25px,3.5vw,33px)/1.15 Georgia,serif; }
+  .movement-intro { margin:0 0 16px; padding:15px 17px; border-left:7px solid #b7475f; border-radius:14px; background:#fff9e9; line-height:1.42; font-size:18px; font-weight:700; }
+  .movement-sequence { margin:0 0 17px; padding:12px 14px; border-radius:13px; background:#d4f0e8; color:#0b5862; font-size:15px; font-weight:800; line-height:1.5; }
+  .movement-card { margin:0 0 15px; padding:16px; border:2px solid #79bcb5; border-radius:19px; background:#fffefa; box-shadow:0 5px 0 #589d9680; }
+  .movement-card:nth-child(even) { background:#fff5e0; border-color:#e1be77; }
+  .movement-card h5 { display:flex; align-items:center; gap:10px; margin:0 0 13px; font-size:21px; line-height:1.2; }
+  .movement-card h5 b { display:grid; flex:0 0 34px; place-items:center; width:34px; height:34px; border-radius:10px; background:#ad3c56; color:#fff; }
+  .movement-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .movement-person { min-width:0; padding:10px; border:2px solid #9ac9c2; border-radius:14px; background:#e7f7f2; }
+  .movement-person.woman { border-color:#e1a8a8; background:#fff0eb; }
+  .movement-person h6 { margin:0 0 5px; font-size:17px; color:#075c64; }
+  .movement-person.woman h6 { color:#9a3451; }
+  .movement-person svg { display:block; width:100%; height:150px; margin:auto; }
+  .movement-person p { margin:5px 0 0; font-size:15px; font-weight:700; line-height:1.36; }
+  .movement-person p + p { margin-top:7px; }
+  .movement-source { margin:14px 0 0; font-size:14px; color:#43636b; }
   .prayer-layout { padding:clamp(12px,2.5vw,24px); border:2px solid #6bb8b1; border-radius:22px; background:radial-gradient(circle at 25% 12%,#fff9e7,transparent 42%),#f8fffb; box-shadow:0 7px 0 #69a9a366; }
   .prayer-layout h4 { margin:0 0 6px; font:700 clamp(24px,3vw,31px)/1.15 Georgia,serif; }
   .prayer-layout p { margin:0 0 16px; line-height:1.3; font-size:16px; }
@@ -147,10 +168,10 @@
     </header>
     <main class="guide-body">
       <h2 class="guide-heading" data-t="heading">Беренче көн</h2>
-      <div class="day-part-tabs" role="group" aria-label="Части первого дня"><button type="button" data-part="purification" aria-pressed="false"><b>1</b><span>Пакьләнү</span></button><button type="button" data-part="prayer" aria-pressed="true"><b>2</b><span>Ике рәкәгатьле намаз</span></button></div>
+      <div class="day-part-tabs" role="group" aria-label="Части первого дня"><button type="button" data-part="purification" aria-pressed="false"><b>1</b><span>Пакьләнү</span><i class="part-arrow" aria-hidden="true">›</i></button><button type="button" data-part="prayer" aria-pressed="true"><b>2</b><span>Ике рәкәгатьле намазга күчәбез</span><i class="part-arrow" aria-hidden="true">›</i></button></div>
       <div data-part-panel="purification" hidden>
       <p class="guide-intro" data-t="intro">Беренче өлеш · Намаз өчен пакьләнү</p>
-      <div class="purpose-card"><p data-t="purposeWhy">«Тәһарәтсез кешенең намазын Аллаһ кабул итми, ул тәһарәт алганга кадәр».</p><p data-t="purposeWays">Пакьләнүнең төрләре: тәһарәт алу (вуду), госел (коену), тәяммүм (туфрак белән мәсех кылу).</p></div>
+      <div class="purpose-card"><p data-t="purposeWhy">«Тәһарәтсез кешенең намазын Аллаһ кабул итми, ул тәһарәт алганга кадәр».</p><small class="quote-source" data-t="quoteSource">Бохари, Мөслим · «Азбука фикха», 32 нче бит</small><p data-t="purposeWays">Пакьләнүнең төрләре: тәһарәт алу (вуду), госел (коену), тәяммүм (туфрак белән мәсех кылу).</p></div>
       <p class="section-number" data-t="part">1</p>
       <h3 class="section-title" data-t="section">Пакьләнү</h3>
       <div class="kind-tabs" role="group" aria-label="Виды очищения / Пакьләнү төрләре"><button type="button" data-kind="wudu" aria-pressed="true">Тәһарәт</button><button type="button" data-kind="ghusl" aria-pressed="false">Госел</button><button type="button" data-kind="tayammum" aria-pressed="false">Тәяммүм</button></div>
@@ -161,7 +182,8 @@
         <p class="guide-intro" data-prayer-t="intro">Икенче өлеш · Ике рәкәгатьле намаз</p>
         <p class="section-number">2</p>
         <h3 class="section-title" data-prayer-t="title">Ике рәкәгатьле намаз</h3>
-        <p class="prayer-lead" data-prayer-t="lead">Башта алты битнең намазлык тирәсендә ничек урнашканын карагыз. Аннары һәр битне зурайтып, тәртибе белән укыгыз.</p>
+        <section class="movement-section" aria-labelledby="movement-heading"><h4 class="movement-heading" id="movement-heading" data-prayer-t="movementHeading"></h4><p class="movement-intro" data-prayer-t="movementIntro"></p><p class="movement-sequence" data-prayer-t="movementSequence"></p><div id="movement-cards"></div><p class="movement-source" data-prayer-t="movementSource"></p></section>
+        <div class="prayer-lead" data-prayer-t="lead"></div>
         <div class="prayer-layout">
           <h4 data-prayer-t="layoutTitle">Намазлык һәм битләр</h4>
           <p data-prayer-t="layoutHint">1–4 нче битләр — өстә, 5 нче бит — сулда, 6 нчы бит һәм «Тәмам» — уңда.</p>
@@ -189,8 +211,8 @@
 (() => {
   const root = document.getElementById('namaz-purification-guide');
   const ui = {
-    ru: { kicker:'Электронное пособие', title:'Намаз читать<br>легко', subtitle:'Намаз уку җиңел', day1:'Первый день', day2:'Второй день', day3:'Третий день', heading:'Первый день', intro:'Первая часть · Очищение для намаза', purposeWhy:'«Аллах не принимает молитву осквернившегося, пока он не совершит омовение».', purposeWays:'Виды очищения: малое омовение (вуду), полное омовение (гусль), таяммум (очищение землёй).', part:'1', section:'Очищение', kinds:['Малое омовение','Гусль','Таяммум'], when:'Когда нужно', breaks:'Что нарушает', not:'Что не нарушает', order:'Порядок', source:'По книге «Азбука фикха»', titleKind:['Малое омовение (вуду)','Полное омовение (гусль)','Таяммум'] },
-    tt: { kicker:'Электрон кулланма', title:'Намаз уку<br>җиңел', subtitle:'Намаз читать легко', day1:'Беренче көн', day2:'Икенче көн', day3:'Өченче көн', heading:'Беренче көн', intro:'Беренче өлеш · Намаз өчен пакьләнү', purposeWhy:'«Тәһарәтсез кешенең намазын Аллаһ кабул итми, ул тәһарәт алганга кадәр».', purposeWays:'Пакьләнүнең төрләре: тәһарәт алу (вуду), госел (коену), тәяммүм (туфрак белән мәсех кылу).', part:'1', section:'Пакьләнү', kinds:['Тәһарәт','Госел','Тәяммум'], when:'Кайчан кирәк', breaks:'Нәрсә боза', not:'Нәрсә бозмый', order:'Тәртибе', source:'«Азбука фикха» китабыннан', titleKind:['Тәһарәт алу','Госел алу','Тәяммум'] }
+    ru: { kicker:'Электронное пособие', title:'Намаз читать<br>легко', subtitle:'Намаз уку җиңел', day1:'Первый день', day2:'Второй день', day3:'Третий день', heading:'Первый день', intro:'Первая часть · Очищение для намаза', purposeWhy:'«Аллах не принимает молитву осквернившегося, пока он не совершит омовение».', quoteSource:'Бухари, Муслим · «Азбука фикха», с. 32', purposeWays:'Виды очищения: малое омовение (вуду), полное омовение (гусль), таяммум (очищение землёй).', part:'1', section:'Очищение', kinds:['Малое омовение','Гусль','Таяммум'], when:'Когда нужно', breaks:'Что нарушает', not:'Что не нарушает', order:'Порядок', source:'По книге «Азбука фикха»', titleKind:['Малое омовение (вуду)','Полное омовение (гусль)','Таяммум'] },
+    tt: { kicker:'Электрон кулланма', title:'Намаз уку<br>җиңел', subtitle:'Намаз читать легко', day1:'Беренче көн', day2:'Икенче көн', day3:'Өченче көн', heading:'Беренче көн', intro:'Беренче өлеш · Намаз өчен пакьләнү', purposeWhy:'«Тәһарәтсез кешенең намазын Аллаһ кабул итми, ул тәһарәт алганга кадәр».', quoteSource:'Бохари, Мөслим · «Азбука фикха», 32 нче бит', purposeWays:'Пакьләнүнең төрләре: тәһарәт алу (вуду), госел (коену), тәяммүм (туфрак белән мәсех кылу).', part:'1', section:'Пакьләнү', kinds:['Тәһарәт','Госел','Тәяммум'], when:'Кайчан кирәк', breaks:'Нәрсә боза', not:'Нәрсә бозмый', order:'Тәртибе', source:'«Азбука фикха» китабыннан', titleKind:['Тәһарәт алу','Госел алу','Тәяммум'] }
   };
   ui.ru.openNow='Сейчас открыто';
   ui.ru.go='Перейти';
@@ -200,26 +222,76 @@
   ui.tt.goTo=['Тәһарәткә күчү','Госелгә күчү','Тәяммүмгә күчү'];
   const prayerUi = {
     ru: {
-      part1:'Очищение', part2:'Двухракаатный намаз', intro:'Вторая часть · Двухракаатный намаз', title:'Двухракаатный намаз',
-      lead:'Сначала рассмотрите, как шесть листов расположены вокруг коврика. Затем открывайте каждый лист крупно и читайте по порядку.',
+      part1:'Очищение', part2:'Переходим к двухракаатному намазу', intro:'Вторая часть · Двухракаатный намаз', title:'Двухракаатный намаз',
+      lead:'<p>Изучение двухракаатного намаза помогает понять остальные намазы. Внимательно изучаем его порядок. Так нам будет легче освоить намазы в три и четыре ракаата.</p><p>Действия и произносимые слова показаны на специальных информационных листах. Для двухракаатного намаза нужны шесть листов и лист «Тамам». Сначала правильно располагаем их вокруг коврика. Затем увеличиваем каждый лист и читаем по порядку.</p>',
+      movementHeading:'Основные действия намаза', movementIntro:'Перед намазом рассмотрим его основные действия по порядку. Там, где положения мужчины и женщины различаются, смотрим рисунки рядом.', movementSequence:'Порядок: такбир → стояние → поясной поклон → выпрямление → земной поклон → сидение → второй земной поклон → заключительное сидение → приветствие.', movementSource:'Положения и различия — по книге «Азбука фикха», с. 50.',
       layoutTitle:'Коврик и листы', layoutHint:'Листы 1–4 — сверху, лист 5 — слева, лист 6 и «Тамам» — справа.',
-      layoutCaption:'Нажмите на лист: он откроется крупно ниже.',
-      readerTitle:'Читайте листы по порядку', readerCaption:'Лист из татарского каталога. Нажмите «+», чтобы увеличить; увеличенный лист можно двигать пальцем.',
-      prev:'Предыдущий лист', next:'Следующий лист', back:'Вернуться к очищению',
+      layoutCaption:'Выбираем лист: он откроется крупно ниже.',
+      readerTitle:'Читаем листы по порядку', readerCaption:'Листы из татарского каталога. Увеличиваем кнопкой «+», перемещаем пальцем.',
+      prev:'Предыдущий лист', next:'Следующий лист', back:'Возвращаемся к очищению',
       leafTitles:['Намерение','Вступительный такбир и дуа сана','Сура «Фатиха» и сура «Каусар»','Поясной и земные поклоны','Второй ракаат: «Фатиха» и «Ихлас»','Завершение второго ракаата','Тамам'],
       leafPrefix:'Лист'
     },
     tt: {
-      part1:'Пакьләнү', part2:'Ике рәкәгатьле намаз', intro:'Икенче өлеш · Ике рәкәгатьле намаз', title:'Ике рәкәгатьле намаз',
-      lead:'Башта алты битнең намазлык тирәсендә ничек урнашканын карагыз. Аннары һәр битне зурайтып, тәртибе белән укыгыз.',
+      part1:'Пакьләнү', part2:'Ике рәкәгатьле намазга күчәбез', intro:'Икенче өлеш · Ике рәкәгатьле намаз', title:'Ике рәкәгатьле намаз',
+      lead:'<p>Ике рәкәгатьле намазны өйрәнү — башка намазларны аңлау өчен нигез. Аның тәртибен игътибар белән өйрәнәбез. Шулай итеп, өч һәм дүрт рәкәгатьле намазларны да җиңелрәк үзләштерәбез.</p><p>Намаздагы гамәлләр һәм укыла торган сүзләр махсус мәгълүмат битләрендә күрсәтелгән. Ике рәкәгатьле намаз өчен алты бит һәм «Тәмам» бите кирәк. Башта аларны намазлык тирәсендә дөрес тәртиптә урнаштырабыз. Аннары һәр битне зурайтып, бер-бер артлы укыйбыз.</p>',
+      movementHeading:'Намазның төп гамәлләре', movementIntro:'Намазга керешкәнче, аның төп гамәлләрен тәртип белән карап чыгабыз. Кайбер гамәлләр ир-атлар һәм хатын-кызлар өчен төрлечә башкарыла. Бу аермаларны рәсемнәрдә янәшә күрәбез.', movementSequence:'Тәртип: тәкбир → кыям → рөкүгъ → тураю → сәҗдә → утыру → икенче сәҗдә → ахыргы утыру → сәлам.', movementSource:'Гамәлләр һәм аермалар «Азбука фикха» китабының 50 нче битендәге үрнәккә нигезләнә.',
       layoutTitle:'Намазлык һәм битләр', layoutHint:'1–4 нче битләр — өстә, 5 нче бит — сулда, 6 нчы бит һәм «Тәмам» — уңда.',
-      layoutCaption:'Биткә басыгыз — ул түбәндә зур итеп ачыла.',
-      readerTitle:'Битләрне тәртип белән укыгыз', readerCaption:'Зурайту өчен «+» басыгыз. Зурайтылган битне бармак белән күчереп укырга мөмкин.',
-      prev:'Алдагы бит', next:'Киләсе бит', back:'Пакьләнүгә кайтырга',
+      layoutCaption:'Битне сайлыйбыз — ул түбәндә зур итеп ачыла.',
+      readerTitle:'Битләрне тәртип белән укыйбыз', readerCaption:'«+» белән зурайтабыз, битне бармак белән күчереп укыйбыз.',
+      prev:'Алдагы бит', next:'Киләсе бит', back:'Пакьләнүгә кайтабыз',
       leafTitles:['Ният','Кереш тәкбире һәм сәнә догасы','Фатиха һәм Кәүсәр сүрәләре','Рөкүгъ һәм сәҗдә','Икенче рәкәгать: Фатиха һәм Ихлас','Икенче рәкәгатьне тәмамлау','Тәмам'],
       leafPrefix:'Бит'
     }
   };
+  const movementText = {
+    ru: {
+      people:['Мужчина','Женщина'],
+      cards:[
+        {key:'takbir',title:'Вступительный такбир',man:['Во время вступительного такбира поднимает руки до уровня ушей.','Во время такбира обязательно высовывает руки из рукавов.'],woman:['Во время вступительного такбира поднимает руки до уровня плеч.','Во время такбира не высовывает руки из рукавов.']},
+        {key:'qiyam',title:'Стояние (кыям)',man:['Кладёт руки (правую на левую) под пупком.'],woman:['Кладут руки на грудь (грудную клетку).']},
+        {key:'ruku',title:'Поясной поклон (руку)',man:['Во время поясного поклона обхватывает колени раздвинутыми пальцами.','Нагибается так, чтобы туловище было параллельно полу, не сгибая коленей.'],woman:['Во время поясного поклона нагибается меньше, чем мужчина и сгибает колени.']},
+        {key:'rise',title:'Выпрямление после поясного поклона',man:['После поясного поклона выпрямляемся.'],woman:['После поясного поклона выпрямляемся.']},
+        {key:'sujud',title:'Земной поклон (саджда)',man:['В каждом ракаате совершаем два земных поклона.'],woman:['Во время земного поклона прижимает руки к телу, кладет локти на пол и касается животом бедер.']},
+        {key:'sit',title:'Сидение между поклонами и в конце намаза',man:['Во время сидения правую ногу ставит перпендикулярно полу, а левую – параллельно полу и садится на неё.'],woman:['Во время сидения обе ноги находятся справа.']},
+        {key:'salam',title:'Приветствие в конце намаза',man:['Поворачиваем голову направо, затем налево.'],woman:['Поворачиваем голову направо, затем налево.']}
+      ]
+    },
+    tt: {
+      people:['Ирләр','Хатын-кызлар'],
+      cards:[
+        {key:'takbir',title:'Кереш тәкбире',man:['Тәкбир тәхримне әйткәндә кулларын колак очларына кадәр күтәрәләр.','Тәкбир әйткәндә кулларын җиңнәреннән чыгару мәҗбүри.'],woman:['Тәкбир тәхримне әйткәндә кулларын иң башларына кадәр күтәрәләр.','Тәкбир әйткәндә кулларын җиңнәреннән чыгармыйлар.']},
+        {key:'qiyam',title:'Кыям — басып тору',man:['Кулларын багълап кендек астына куялар.'],woman:['Кулларын багълап күкрәк турысына куялар.']},
+        {key:'ruku',title:'Рөкүгъ — бил бөгү',man:['Рөкүгъта вакытта бармакларын ачып, кулларын тездә тоталар.','Рөкүгъта гәүдәләрен ныграк ияләр, баш һәм арканы төз тоталар, тезләрен бөкмиләр.'],woman:['Рөкүгъта күп иелмиләр, тезләрен бераз бөгәләр.']},
+        {key:'rise',title:'Рөкүгътан соң тураю',man:['Рөкүгътан соң тураябыз.'],woman:['Рөкүгътан соң тураябыз.']},
+        {key:'sujud',title:'Сәҗдә — җиргә баш ию',man:['Һәр рәкәгатьтә ике сәҗдә кылабыз.'],woman:['Сәҗдәдә терсәкләрен җиргә тидерерләр, корсаклары ботларына тиеп торыр.']},
+        {key:'sit',title:'Ике сәҗдә арасында һәм ахырда утыру',man:['Кәгъдәдә уң аякның бармаклары кыйблага юнәлгән хәлдә калып, сул аяклары өстенә утыралар.'],woman:['Кәгъдәдә булганда ике аякларын да уң яктан чыгаралар.']},
+        {key:'salam',title:'Намаз ахырында сәлам бирү',man:['Башны уң якка, аннары сул якка борабыз.'],woman:['Башны уң якка, аннары сул якка борабыз.']}
+      ]
+    }
+  };
+  function movementFigure(key,gender) {
+    const woman=gender==='woman', cloth=woman?'#ad5a73':'#0b7c84', light=woman?'#db91a6':'#55b5b5';
+    const floor='<path d="M15 137H165" stroke="#80bcb5" stroke-width="3" stroke-linecap="round"/>';
+    const head=(x,y)=>`<circle cx="${x}" cy="${y}" r="14" fill="#dcae88" stroke="#754f49" stroke-width="2"/>${woman?`<path d="M${x-16} ${y+2}Q${x-18} ${y-20} ${x} ${y-20}Q${x+18} ${y-20} ${x+18} ${y+3}L${x+24} ${y+28}Q${x} ${y+18} ${x-24} ${y+28}Z" fill="${light}" opacity=".9"/>`:`<path d="M${x-14} ${y-7}Q${x} ${y-20} ${x+14} ${y-7}" stroke="#12444f" stroke-width="7" fill="none"/>`}`;
+    const legs=`<path d="M73 94L70 129H83L89 100M96 98L100 129H113L107 95" fill="${cloth}" stroke="#12444f" stroke-width="2" stroke-linejoin="round"/>`;
+    const torso=`<path d="M72 46Q90 40 108 46L112 97Q91 106 68 97Z" fill="${cloth}" stroke="#12444f" stroke-width="2"/>`;
+    const dress=woman?`<path d="M72 77L58 128Q90 138 122 128L108 77Z" fill="${cloth}" stroke="#12444f" stroke-width="2"/>`:legs;
+    const standing=(arms,turned=false)=>`${head(90,29)}${torso}${dress}${arms}${turned?'<path d="M111 27q16 5 21 16" stroke="#c94b60" stroke-width="3" fill="none" marker-end="url(#arrow)"/>':''}`;
+    let body='';
+    if(key==='takbir') body=standing(woman?`<path d="M72 50Q58 46 57 58M108 50Q122 46 123 58" stroke="${cloth}" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="57" cy="58" r="5" fill="#dcae88"/><circle cx="123" cy="58" r="5" fill="#dcae88"/>`:`<path d="M72 50Q52 45 55 27M108 50Q128 45 125 27" stroke="${cloth}" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="55" cy="27" r="5" fill="#dcae88"/><circle cx="125" cy="27" r="5" fill="#dcae88"/>`);
+    if(key==='qiyam') body=standing(`<path d="M71 52Q54 70 79 ${woman?68:83}L100 ${woman?68:83}Q124 70 109 52" stroke="${cloth}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M78 ${woman?68:83}L100 ${woman?68:83}" stroke="#dcae88" stroke-width="7" stroke-linecap="round"/>`);
+    if(key==='rise') body=standing(`<path d="M72 53L62 96M108 53L118 96" stroke="${cloth}" stroke-width="10" stroke-linecap="round"/><circle cx="62" cy="96" r="5" fill="#dcae88"/><circle cx="118" cy="96" r="5" fill="#dcae88"/>`);
+    if(key==='salam') body=standing(`<path d="M71 52L76 84M108 52L104 84" stroke="${cloth}" stroke-width="10" stroke-linecap="round"/>`,true);
+    if(key==='ruku') body=woman?`${head(57,48)}<path d="M72 56Q96 62 113 81L119 116L130 130H116L108 111L105 88L72 79Z" fill="${cloth}" stroke="#12444f" stroke-width="2"/><path d="M77 69L97 91L110 100" stroke="${cloth}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M99 93L106 128" stroke="#12444f" stroke-width="8" fill="none" stroke-linecap="round"/>`:`${head(42,62)}<path d="M56 62L114 66L122 85L110 91L54 78Z" fill="${cloth}" stroke="#12444f" stroke-width="2"/><path d="M112 84L113 130H126L124 80" fill="${cloth}" stroke="#12444f" stroke-width="2"/><path d="M61 75L94 97L115 97" stroke="${cloth}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M112 129h19" stroke="#12444f" stroke-width="7" stroke-linecap="round"/>`;
+    if(key==='sujud') body=woman?`${head(39,116)}<path d="M53 111Q62 78 98 72Q120 73 128 103L119 125L92 108Q70 104 56 125Z" fill="${cloth}" stroke="#12444f" stroke-width="2"/><path d="M57 115L50 133M110 110L130 132H151" stroke="${cloth}" stroke-width="9" fill="none" stroke-linecap="round"/>`:`${head(35,116)}<path d="M52 112L80 63Q98 54 118 76L124 100L109 107L91 80L65 124Z" fill="${cloth}" stroke="#12444f" stroke-width="2"/><path d="M57 105L48 132M105 101L121 132H149" stroke="${cloth}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+    if(key==='sit') body=`${head(89,38)}<path d="M74 54Q89 49 105 55L112 100Q90 110 66 99Z" fill="${cloth}" stroke="#12444f" stroke-width="2"/><path d="M74 64L65 96M106 65L115 97" stroke="${cloth}" stroke-width="9" fill="none" stroke-linecap="round"/>${woman?`<path d="M78 98Q106 103 123 114L150 129M85 109Q116 119 143 134" stroke="${cloth}" stroke-width="13" fill="none" stroke-linecap="round"/>`:`<path d="M78 100Q57 111 54 130H115M100 101Q112 118 109 130" stroke="${cloth}" stroke-width="13" fill="none" stroke-linecap="round"/>`}`;
+    return `<svg viewBox="0 0 180 150" aria-hidden="true" focusable="false"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#c94b60"/></marker></defs><rect x="6" y="6" width="168" height="132" rx="16" fill="${woman?'#fff8f3':'#f8fffc'}"/>${floor}${body}</svg>`;
+  }
+  function drawMovements() {
+    const words=movementText[language];
+    root.querySelector('#movement-cards').innerHTML=words.cards.map((card,i)=>`<article class="movement-card"><h5><b>${i+1}</b>${clean(card.title)}</h5><div class="movement-pair">${['man','woman'].map((gender,j)=>`<div class="movement-person ${gender}"><h6>${words.people[j]}</h6>${movementFigure(card.key,gender)}${card[gender].map(line=>`<p>${clean(line)}</p>`).join('')}</div>`).join('')}</div></article>`).join('');
+  }
   const book = {
     ru: {
       wudu: {
@@ -305,8 +377,9 @@
     const words=prayerUi[language];
     root.querySelectorAll('[data-part]').forEach(button=>{const selected=button.dataset.part===part;button.setAttribute('aria-pressed',String(selected));button.querySelector('span').textContent=button.dataset.part==='prayer'?words.part2:words.part1;});
     root.querySelectorAll('[data-part-panel]').forEach(panel=>{panel.hidden=panel.dataset.partPanel!==part;});
-    root.querySelectorAll('[data-prayer-t]').forEach(node=>{node.textContent=words[node.dataset.prayerT];});
+    root.querySelectorAll('[data-prayer-t]').forEach(node=>{if(node.dataset.prayerT==='lead') node.innerHTML=words.lead; else node.textContent=words[node.dataset.prayerT];});
     root.querySelector('[data-open-prayer]').textContent=`2 · ${words.part2} ›`;
+    drawMovements();
     root.querySelector('#prayer-layout-top').innerHTML=[0,1,2,3].map(leafButton).join('');
     root.querySelector('#prayer-layout-left').innerHTML=leafButton(4);
     root.querySelector('#prayer-layout-right').innerHTML=[5,6].map(leafButton).join('');
