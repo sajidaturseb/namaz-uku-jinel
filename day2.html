@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="tt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Намаз уку җиңел — икенче көн: рәкәгать һәм фарз намазлар.">
+  <title>Икенче көн · Намаз уку җиңел</title>
+  <link rel="canonical" href="https://sajidaturseb.github.io/namaz-uku-jinel/day2.html">
+  <meta property="og:image" content="https://sajidaturseb.github.io/namaz-uku-jinel/share-cover.png">
+  <style>
+  .namaz-guide { color-scheme:light; --sea:#087e82; --gold:#e8bf69; --ink:#103b45; --pale:#dff5f1; --paper:#fffefd; --line:#7fc1ba; --warm:#fff0c8; --rose:#ffe7df; color:var(--ink); font-family:system-ui,-apple-system,Segoe UI,sans-serif; }
+  .namaz-guide * { box-sizing:border-box; }
+  .namaz-guide button { font:inherit; cursor:pointer; }
+  .guide-book { border-radius:24px; overflow:hidden; background:var(--pale); border:1px solid var(--line); }
+  .guide-cover { position:relative; min-height:310px; padding:28px clamp(20px,5vw,42px) 34px; color:#fffdf3; background:radial-gradient(circle at 83% 12%,#63d3c7 0,transparent 36%),linear-gradient(135deg,#075866,#087e82 52%,#12a6a3); isolation:isolate; display:flex; flex-direction:column; justify-content:space-between; gap:24px; }
+  .guide-cover::before { content:''; position:absolute; width:325px; height:325px; border:1px solid #dbf9ed7d; border-radius:50%; right:-80px; bottom:-210px; box-shadow:0 0 0 28px #e0f9e719,0 0 0 62px #e0f9e717,0 0 0 95px #e0f9e711; z-index:-1; pointer-events:none; }
+  .guide-cover::after { content:''; position:absolute; height:9px; left:0; right:0; bottom:0; background:repeating-linear-gradient(90deg,#e8bf69 0 16px,#f8e4ab 16px 21px,transparent 21px 33px); pointer-events:none; }
+  .cover-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .guide-kicker { font-size:12px; letter-spacing:.13em; text-transform:uppercase; font-weight:700; }
+  .language-switch { display:flex; gap:4px; flex-shrink:0; background:#ffffff2b; border:1px solid #ffffff5c; border-radius:999px; padding:4px; }
+  .language-switch button { background:transparent; border:0; color:#fff; padding:8px 11px; border-radius:999px; min-height:36px; }
+  .language-switch button[aria-pressed='true'] { background:#fff; color:#075e65; font-weight:700; }
+  .guide-title { font:700 clamp(42px,7vw,68px)/1.05 Georgia,'Times New Roman',serif; letter-spacing:-.03em; margin:0; }
+  .guide-subtitle { margin:10px 0 0; font-size:clamp(17px,2.6vw,23px); color:#e6f7f2; }
+  .guide-days { display:flex; flex-wrap:wrap; gap:7px; }
+  .guide-days span,.guide-days a,.guide-days strong { display:inline-flex;align-items:center;min-height:35px;background:#ffffff2b; color:#fff; padding:7px 10px; border-radius:999px; font-size:14px; font-weight:700; text-decoration:none; }
+  .guide-days strong { background:#fff; color:#075e65; }
+  .guide-body { padding:clamp(18px,4vw,38px); background:radial-gradient(circle at 95% 7%,#b8ede5,transparent 32%),var(--pale); font-size:18px; font-weight:600; }
+  .guide-heading { margin:0 0 6px; font:700 clamp(34px,5vw,46px)/1.1 Georgia,serif; }
+  .guide-intro { margin:0 0 23px; line-height:1.4; max-width:690px; font-size:21px; font-weight:700; }
+  .purpose-card { margin:0 0 24px; padding:19px 20px; border:2px solid #dbb66b; border-left:8px solid #bd4960; border-radius:16px; background:linear-gradient(135deg,#fff9e9,#ffffff); box-shadow:0 5px 0 #b99b6390; }
+  .purpose-card p { margin:0; font-size:20px; font-weight:800; line-height:1.42; }
+  .purpose-card p:last-child { margin-top:12px; padding-top:12px; border-top:2px solid #e7d7b1; color:#075f69; }
+  .quote-source { display:block; margin-top:9px; color:#47616a; font-size:15px; font-weight:750; }
+  .section-number { display:inline-block; color:#fff; background:#b34555; border-radius:99px; padding:4px 13px; font-weight:800; font-size:16px; margin:0 0 9px; }
+  .section-title { margin:0 0 18px; font:700 clamp(31px,4vw,39px)/1.12 Georgia,serif; }
+  .kind-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:22px; }
+  .kind-tabs button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; background:var(--warm); color:var(--ink); border:2px solid #e7bb72; padding:14px 10px; border-radius:17px; min-height:76px; font-size:18px; font-weight:800; line-height:1.2; box-shadow:0 5px 0 #b67e4880; }
+  .kind-tabs button small { font-size:14px; font-weight:800; }
+  .kind-tabs button[aria-pressed='false'] small { color:#9a2e4a; }
+  .kind-tabs button:nth-child(2) { background:var(--rose); border-color:#dda394; box-shadow:0 5px 0 #b36e6980; }
+  .kind-tabs button:nth-child(3) { background:var(--paper); border-color:var(--line); box-shadow:0 5px 0 #53999080; }
+  .kind-tabs button[aria-pressed='true'] { background:linear-gradient(135deg,#04676f,#10a2a2); border-color:#064d59; color:#fff; box-shadow:0 6px 0 #064d59; }
+  .kind-name { margin:8px 0 18px; font:700 clamp(27px,4vw,36px) Georgia,serif; border-bottom:4px solid var(--gold); padding-bottom:9px; }
+  .unit { margin-top:27px; }
+  .unit-title { display:flex; align-items:center; gap:11px; margin:0 0 15px; font-size:clamp(20px,3vw,25px); font-weight:800; color:#fff; background:linear-gradient(90deg,#086a75,#10a7a1); border-radius:14px; padding:13px 15px; line-height:1.25; }
+  .unit-title b { display:grid; place-items:center; flex:0 0 40px; height:40px; border-radius:11px; background:var(--gold); color:#173d46; font-size:22px; }
+  .need-list { display:grid; gap:12px; grid-template-columns:1fr; margin:0; padding:0; list-style:none; }
+  .need-list.illustrated { grid-template-columns:1fr; }
+  .need-list li { display:flex; align-items:center; gap:12px; background:var(--paper); border:2px solid var(--line); border-left:8px solid var(--gold); border-radius:17px; padding:14px; line-height:1.32; font-size:19px; font-weight:800; box-shadow:0 5px 0 #4f9b9660; }
+  .need-list li:nth-child(2n) { background:var(--warm); border-color:#e6bf73; }
+  .need-list.illustrated li { position:relative; display:flex; flex-direction:row; align-items:center; text-align:left; }
+  .need-list.illustrated img { display:block; flex:0 0 132px; width:132px; height:132px; object-fit:contain; border-radius:12px; }
+  .need-list.illustrated li span:last-child { display:block; padding:4px; }
+  .need-list.illustrated .need-icon { position:absolute; top:5px; left:5px; z-index:1; box-shadow:0 3px 0 #7d2738; }
+  .need-icon { flex:0 0 39px; height:39px; display:grid; place-items:center; border-radius:50%; background:#b34555; color:#fff; font-size:20px; font-weight:800; }
+  .rules { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; align-items:start; width:100%; }
+  .rule-column { width:100%; min-width:0; border:3px solid #d68e9d; border-radius:19px; overflow:hidden; background:var(--paper); box-shadow:0 7px 0 #b5456366; }
+  .rule-column.non { border-color:#66bbb1; box-shadow:0 7px 0 #168f8b66; }
+  .rule-column h5 { display:flex; align-items:center; gap:12px; margin:0; padding:17px 19px; background:linear-gradient(100deg,#92294b,#c8465c); color:#fff; font-size:23px; font-weight:800; line-height:1.2; }
+  .rule-column h5::before { content:'2.1'; flex:0 0 auto; display:grid; place-items:center; min-width:56px; min-height:42px; padding:4px 8px; border-radius:10px; background:#fff5ed; color:#92294b; font-size:20px; font-weight:900; }
+  .rule-column.single h5::before { content:'2'; }
+  .rule-column.non h5 { background:linear-gradient(100deg,#006b73,#0da691); }
+  .rule-column.non h5::before { content:'2.2'; color:#006b73; }
+  .rule-column ul { list-style:none; padding:0; margin:0; }
+  .rule-column li { padding:16px 17px 16px 38px; line-height:1.34; position:relative; border-top:1px solid var(--line); font-size:19px; font-weight:700; }
+  .rule-column li:nth-child(even) { background:#fff0ed; }
+  .rule-column li::before { content:'›'; position:absolute; left:15px; color:#aa2e4d; font-weight:900; }
+  .rule-column.non li:nth-child(even) { background:#e2f7f1; }
+  .rule-column.non li::before { color:#006b73; }
+  .steps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr; gap:11px; }
+  .steps li { display:flex; gap:13px; align-items:center; background:var(--paper); border:2px solid var(--line); border-radius:18px; padding:13px; line-height:1.32; min-height:105px; font-size:18px; font-weight:800; box-shadow:0 5px 0 #4b969066; }
+  .steps li:nth-child(even) { background:var(--warm); border-color:#e6bf73; }
+  .steps b { flex:0 0 42px; height:42px; border-radius:12px; background:#b34555; color:#fff; display:grid; place-items:center; font-size:23px; }
+  .steps .step-picture { flex:0 0 92px; width:92px; height:92px; object-fit:cover; border-radius:12px; border:2px solid #0d4254; }
+  .steps .step-copy { flex:1; min-width:0; }
+  .steps li.ghusl-step { display:grid; grid-template-columns:42px minmax(0,1fr); align-items:start; }
+  .ghusl-visuals { display:grid; grid-template-columns:1fr; gap:15px; margin-top:17px; }
+  .ghusl-visuals figure { margin:0; padding:10px; border:2px solid var(--line); border-radius:16px; background:#e7f8f4; }
+  .ghusl-visuals figure:nth-child(2) { background:#fff2db; border-color:#e8bf69; }
+  .ghusl-visuals img { display:block; width:min(100%,330px); height:auto; margin:auto; border-radius:12px; }
+  .ghusl-visuals figcaption { margin:10px 4px 3px; font-size:20px; font-weight:900; color:#075c68; }
+  .next-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:24px; width:100%; }
+  .next-links button { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; min-height:88px; padding:13px; border-radius:17px; border:2px solid #e7bb72; background:var(--warm); color:var(--ink); text-align:left; box-shadow:0 6px 0 #b67e4880; }
+  .next-links button:nth-child(2) { border-color:#dda394; background:var(--rose); box-shadow:0 6px 0 #b36e6980; }
+  .next-links .next-copy { display:flex; flex-direction:column; gap:4px; min-width:0; }
+  .next-links strong { font-size:18px; font-weight:900; line-height:1.15; }
+  .next-links small { color:#934455; font-size:14px; font-weight:800; }
+  .next-links .next-arrow { flex:0 0 31px; width:31px; height:31px; display:grid; place-items:center; border-radius:9px; background:#b34555; color:#fff; font-size:26px; font-weight:900; line-height:1; }
+  .day-part-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:18px 0 25px; }
+  .day-part-tabs a { display:flex; align-items:center; gap:7px; min-height:82px; padding:12px 13px; border:2px solid #78bdb7; border-radius:17px; background:#fffefa; color:var(--ink); text-align:left; text-decoration:none; font-size:17px; font-weight:850; line-height:1.2; box-shadow:0 5px 0 #519a9466; touch-action:manipulation; }
+  .day-part-tabs a[aria-current='page'] { background:linear-gradient(110deg,#086b72,#11a6a1); border-color:#07565f; color:#fff; box-shadow:0 5px 0 #07565f; }
+  .day-part-tabs b { display:inline-grid; flex:0 0 33px; place-items:center; width:33px; height:33px; border-radius:10px; background:#e8bf69; color:#153c44; }
+  .day-part-tabs .part-arrow { margin-left:auto; font-size:25px; line-height:1; }
+  [data-part-panel][hidden] { display:none !important; }
+  .prayer-lead { margin:0 0 19px; padding:15px 17px; border-left:7px solid #b7475f; border-radius:14px; background:#fff9e9; font-size:17px; font-weight:750; line-height:1.35; }
+  .prayer-lead ul { list-style:none; margin:0; padding:0; display:grid; gap:9px; }
+  .prayer-lead li { display:flex; align-items:flex-start; gap:10px; }
+  .prayer-lead li::before { content:'✓'; flex:0 0 23px; display:grid; place-items:center; width:23px; height:23px; border-radius:50%; background:#087d78; color:white; font:900 15px/1 Arial,sans-serif; }
+  .movement-section { margin:23px 0 27px; }
+  .movement-heading { margin:0 0 12px; font:700 clamp(25px,3.5vw,33px)/1.15 Georgia,serif; }
+  .movement-intro { margin:0 0 16px; padding:15px 17px; border-left:7px solid #b7475f; border-radius:14px; background:#fff9e9; line-height:1.42; font-size:18px; font-weight:700; }
+  .movement-sequence { margin:0 0 17px; padding:12px 14px; border-radius:13px; background:#d4f0e8; color:#0b5862; font-size:15px; font-weight:800; line-height:1.5; }
+  .movement-card { margin:0 0 15px; padding:16px; border:2px solid #79bcb5; border-radius:19px; background:#fffefa; box-shadow:0 5px 0 #589d9680; }
+  .movement-card:nth-child(even) { background:#fff5e0; border-color:#e1be77; }
+  .movement-card h5 { display:flex; align-items:center; gap:10px; margin:0 0 13px; font-size:21px; line-height:1.2; }
+  .movement-card h5 b { display:grid; flex:0 0 34px; place-items:center; width:34px; height:34px; border-radius:10px; background:#ad3c56; color:#fff; }
+  .movement-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .movement-person { min-width:0; padding:10px; border:2px solid #9ac9c2; border-radius:14px; background:#e7f7f2; }
+  .movement-person.woman { border-color:#e1a8a8; background:#fff0eb; }
+  .movement-person h6 { margin:0 0 5px; font-size:17px; color:#075c64; }
+  .movement-person.woman h6 { color:#9a3451; }
+  .movement-person svg { display:block; width:100%; height:150px; margin:auto; }
+  .movement-person img { display:block; width:100%; max-width:260px; height:clamp(260px,70vw,500px); object-fit:cover; margin:auto; border-radius:10px; }
+  .movement-person.man img { object-position:right center; }
+  .movement-person.woman img { object-position:left center; }
+  .movement-person p { margin:5px 0 0; font-size:15px; font-weight:700; line-height:1.36; }
+  .movement-person p + p { margin-top:7px; }
+  .movement-source { margin:14px 0 0; font-size:14px; color:#43636b; }
+  .prayer-layout { padding:clamp(12px,2.5vw,24px); border:2px solid #6bb8b1; border-radius:22px; background:radial-gradient(circle at 25% 12%,#fff9e7,transparent 42%),#f8fffb; box-shadow:0 7px 0 #69a9a366; }
+  .prayer-layout h4 { margin:0 0 6px; font:700 clamp(24px,3vw,31px)/1.15 Georgia,serif; }
+  .prayer-layout p { margin:0 0 16px; line-height:1.3; font-size:16px; }
+  .layout-board { max-width:780px; margin:auto; padding:clamp(8px,1.5vw,14px); border-radius:19px; background:linear-gradient(145deg,#d8f2ec,#f7faf0); border:2px solid #9fcfc4; }
+  .layout-top { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; width:94%; margin:0 0 2px; }
+  .layout-lower { display:grid; grid-template-columns:22% minmax(0,1fr) 22%; gap:2px; align-items:start; }
+  .layout-side { display:grid; gap:3px; }
+  .layout-leaf { position:relative; display:block; width:100%; padding:3px; border:2px solid #d4b375; border-radius:8px; background:#fff9e7; box-shadow:0 4px 0 #92744566; }
+  .layout-leaf[aria-current='true'] { border-color:#b13c56; box-shadow:0 0 0 3px #b13c5640,0 4px 0 #92744566; }
+  .layout-leaf img { display:block; width:100%; aspect-ratio:0.707; object-fit:cover; border-radius:4px; }
+  .layout-leaf .leaf-index { position:absolute; top:6px; left:6px; min-width:25px; height:25px; display:grid; place-items:center; border-radius:50%; background:#a52f4e; color:#fff; font-size:14px; font-weight:900; box-shadow:0 2px 4px #173d4566; }
+  .layout-leaf .leaf-index.tamam-index { padding:0 5px; border-radius:7px; background:#f5d47f; color:#153d45; font-size:11px; }
+  .layout-rug { display:block; width:100%; height:auto; }
+  .layout-caption { margin:13px 0 0 !important; font-size:15px !important; font-weight:850; color:#075f69; }
+  .prayer-reader { margin-top:29px; padding:clamp(12px,2.5vw,24px); border:2px solid #82c0b9; border-radius:22px; background:#fffefa; box-shadow:0 7px 0 #6dabaa66; }
+  .prayer-reader h4 { margin:0 0 12px; font:700 clamp(24px,3vw,31px)/1.15 Georgia,serif; }
+  .leaf-tabs { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 18px; }
+  .leaf-tabs button { min-width:45px; min-height:43px; padding:7px 12px; border:2px solid #86c2b9; border-radius:11px; background:#e9f7f3; color:var(--ink); font-size:17px; font-weight:850; }
+  .leaf-tabs button[aria-pressed='true'] { background:#ad3c56; color:#fff; border-color:#8f2846; }
+  .reader-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:9px; margin:0 0 14px; }
+  .reader-top strong { font-size:22px; line-height:1.2; }
+  .reader-zoom { display:flex; align-items:center; gap:5px; }
+  .reader-zoom button { min-width:43px; min-height:43px; border:2px solid #75bdb2; border-radius:10px; background:#e4f5f0; color:#075c63; font-size:24px; font-weight:900; }
+  .reader-zoom output { min-width:48px; text-align:center; font-size:16px; font-weight:800; }
+  .reader-frame { overflow:auto; max-height:min(78vh,850px); background:#d8ebe8; border:2px solid #9fcbc3; border-radius:14px; -webkit-overflow-scrolling:touch; }
+  .reader-frame img { display:block; width:100%; height:auto; margin:auto; }
+  .reader-caption { margin:11px 0 14px; font-size:15px; line-height:1.35; color:#31565b; }
+  .reader-nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .reader-nav button,.part-next { min-height:54px; padding:10px 13px; border:2px solid #0b6971; border-radius:13px; background:#0c797d; color:#fff; text-align:center; text-decoration:none; font-size:17px; font-weight:850; box-shadow:0 4px 0 #07545b; }
+  .reader-nav button:disabled { opacity:.4; cursor:default; box-shadow:none; }
+  .part-next { display:block; width:100%; margin-top:24px; background:#ad3c56; border-color:#8f2846; box-shadow:0 4px 0 #8f2846; }
+  @media(max-width:620px) { .guide-cover { min-height:270px; } .rules,.steps,.need-list,.need-list.illustrated { grid-template-columns:1fr; } .guide-title { font-size:42px; } .language-switch button { padding:7px 9px; } .kind-tabs { grid-template-columns:1fr; } .need-list.illustrated li { flex-direction:row; text-align:left; align-items:center; } .need-list.illustrated img { width:98px; height:98px; flex:0 0 98px; } .need-list.illustrated .need-icon { top:6px; left:6px; width:30px; height:30px; font-size:16px; } .steps li:has(.step-picture) { display:grid; grid-template-columns:42px minmax(0,1fr); } .steps li .step-picture { grid-column:1/-1; grid-row:2; width:100%; height:170px; object-fit:contain; border:0; } }
+  @media(max-width:620px) { .day-part-tabs a { font-size:15px; } .prayer-layout,.prayer-reader { padding:12px; } .layout-top { gap:2px; margin-bottom:1px; } .layout-lower { gap:1px; } .layout-side { gap:2px; } .layout-leaf { padding:1px; border-radius:5px; } .layout-leaf .leaf-index { top:3px; left:3px; min-width:19px; height:19px; font-size:11px; } .layout-caption { font-size:13px !important; } .reader-top strong { font-size:19px; } .reader-nav button { font-size:15px; } }
+  @media(max-width:370px) { .guide-body { padding:16px; } .need-list li,.rule-column li,.steps li { font-size:17px; } .steps .step-picture { width:80px; height:80px; flex-basis:80px; } }
+
+    html{scroll-behavior:smooth}body{margin:0;background:#eaf8f4}
+    .namaz-guide{max-width:900px;margin:0 auto}
+    .guide-days a,.guide-days strong{display:inline-flex;align-items:center;min-height:35px;padding:7px 12px;border-radius:999px;background:#ffffff2b;color:#fff;text-decoration:none;font-size:14px;font-weight:750}
+    .guide-days strong{background:#fff;color:#075e65}
+    .guide-days span{opacity:.8}
+    .day2-section{margin:0 0 32px;padding:clamp(16px,3vw,27px);border:2px solid #83c7be;border-radius:23px;background:#fffefa;box-shadow:0 6px 0 #72aaa477}
+    .day2-section h3{margin:0 0 13px;font:700 clamp(27px,4vw,38px)/1.12 Georgia,serif;color:#0a4850}
+    .day2-section p{line-height:1.45;margin:0 0 14px}
+    .day2-section p:last-child{margin-bottom:0}
+    .day2-highlight{border-left:8px solid #b43e59;padding:15px 17px;background:#fff3d5;border-radius:0 15px 15px 0;font-size:19px;font-weight:800}
+    .rakaat-flow{display:grid;gap:13px;margin:20px 0}
+    .rakaat-step{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;gap:16px;min-height:128px;overflow:hidden;border:2px solid #b6d9d1;border-radius:16px;background:#f2fbf7}
+    .rakaat-step:nth-child(even){background:#fff3e6;border-color:#eac6b7}
+    .rakaat-step img{display:block;width:100%;height:145px;object-fit:cover}
+    .rakaat-step b{display:flex;align-items:center;gap:11px;font-size:21px;line-height:1.24;padding:12px 16px 12px 0}
+    .rakaat-step b span{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:11px;background:#bc455e;color:#fff;font-size:19px}
+    .rakaat-end{padding:18px;border-radius:16px;background:linear-gradient(115deg,#075d69,#0d9e99);color:#fff;font-size:20px;font-weight:850;line-height:1.4}
+    .rakaat-end small{display:block;margin-top:9px;color:#dbf7ed;font-size:15px;font-weight:650}
+    .fard-table-wrap{overflow-x:auto;border:2px solid #6bb8b1;border-radius:17px}
+    .fard-table{width:100%;border-collapse:collapse;text-align:left;background:#fff;font-size:18px;line-height:1.3}
+    .fard-table th{padding:12px 11px;background:#087e82;color:#fff;font-size:16px}
+    .fard-table td{padding:12px 11px;border-top:1px solid #b8dcd4}
+    .fard-table tbody tr:nth-child(even){background:#eaf8f4}
+    .fard-table .count{text-align:center;font-size:26px;font-weight:900;color:#a63b56}
+    .fard-table button{min-width:44px;padding:6px 10px;border:2px solid #0b6971;border-radius:10px;background:#fff;color:#075e65;font-weight:850}
+    .fard-table button:hover,.fard-table button:focus-visible{background:#0b6971;color:#fff}
+    .source-note{margin-top:11px!important;font-size:15px;color:#42636a;font-weight:650}
+    .layout-choice{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+    .layout-choice button{min-height:49px;padding:9px 15px;border:2px solid #8abfb6;border-radius:12px;background:#fff;color:#074f59;font-size:17px;font-weight:800}
+    .layout-choice button[aria-pressed="true"]{background:#aa3854;border-color:#8e2a45;color:#fff}
+    .day2-layout .layout-leaf{cursor:pointer}
+    .day2-layout .layout-top{width:94%}
+    .day2-reader{margin-top:22px}
+    .day2-reader .reader-nav{margin-top:13px}
+    .revisit-link{display:inline-block;margin-top:11px;padding:11px 14px;border:2px solid #0b6971;border-radius:12px;background:#0c797d;color:#fff;text-decoration:none;font-size:16px;font-weight:800}
+    .day2-recap .layout-board{max-width:620px}
+    .day2-recap .layout-leaf{pointer-events:none}
+    .day2-recap .layout-leaf .leaf-index{display:none}
+    @media(max-width:620px){
+      .guide-body{padding:15px}
+      .day2-section{padding:15px}
+      .rakaat-step{display:block}
+      .rakaat-step img{height:auto;max-height:250px;object-fit:contain;background:#f7f6ec}
+      .rakaat-step b{padding:14px;font-size:19px}
+      .fard-table{font-size:16px}
+      .fard-table th,.fard-table td{padding:10px 7px}
+      .fard-table th{font-size:14px}
+      .fard-table .count{font-size:23px}
+      .day2-section h3{font-size:29px}
+    }
+  </style>
+</head>
+<body>
+<section class="namaz-guide" id="day2-guide">
+  <div class="guide-book">
+    <header class="guide-cover">
+      <div class="cover-top"><span class="guide-kicker" id="kicker"></span><div class="language-switch" role="group" aria-label="Язык / Тел"><button type="button" data-lang="tt">Татарча</button><button type="button" data-lang="ru">Русский</button></div></div>
+      <div><h1 class="guide-title" id="cover-title"></h1><p class="guide-subtitle" id="cover-subtitle"></p></div>
+      <nav class="guide-days" aria-label="Дни / Көннәр"><a id="day1-link" href="index.html?lang=tt"></a><strong id="day2-label" aria-current="page"></strong><span id="day3-label"></span></nav>
+    </header>
+    <main class="guide-body" id="lesson-start">
+      <h2 class="guide-heading" id="day-heading"></h2>
+      <p class="guide-intro" id="day-intro"></p>
+      <section class="day2-section day2-recap">
+        <h3 id="recap-heading"></h3><p id="recap-copy"></p>
+        <div class="layout-board"><div class="layout-top" id="recap-top"></div><div class="layout-lower"><div class="layout-side" id="recap-left"></div><img class="layout-rug" src="prayer-rug-web-tight.jpg" alt=""><div class="layout-side" id="recap-right"></div></div></div>
+        <a class="revisit-link" id="day1-prayer-link" href="index.html?part=prayer&lang=tt#day1-start"></a>
+      </section>
+      <section class="day2-section" id="one-rakaat">
+        <h3 id="rakaat-heading"></h3><p class="day2-highlight" id="rakaat-intro"></p>
+        <div class="rakaat-flow" id="rakaat-steps"></div>
+        <div class="rakaat-end"><span id="rakaat-end"></span><small id="rakaat-end-detail"></small></div>
+        <p class="source-note" id="rakaat-source"></p>
+      </section>
+      <section class="day2-section" id="fard-prayers">
+        <h3 id="fard-heading"></h3><p id="fard-intro"></p>
+        <div class="fard-table-wrap"><table class="fard-table"><thead id="fard-head"></thead><tbody id="fard-body"></tbody></table></div>
+        <p class="source-note" id="time-note"></p>
+      </section>
+      <section class="day2-section" id="extended-layout">
+        <h3 id="layout-heading"></h3><p id="layout-intro"></p>
+        <div class="layout-choice" role="group" aria-label="Количество ракаатов"><button type="button" data-set="three"></button><button type="button" data-set="four"></button></div>
+        <div class="prayer-layout day2-layout"><h4 id="layout-title"></h4><p id="layout-copy"></p><div class="layout-board"><div class="layout-top" id="layout-top"></div><div class="layout-lower"><div class="layout-side" id="layout-left"></div><img class="layout-rug" src="prayer-rug-web-tight.jpg" alt=""><div class="layout-side" id="layout-right"></div></div></div><p class="layout-caption" id="layout-caption"></p></div>
+        <div class="prayer-reader day2-reader" id="day2-reader"><h4 id="reader-heading"></h4><div class="leaf-tabs" id="day2-leaf-tabs"></div><div class="reader-top"><strong id="day2-leaf-title"></strong><div class="reader-zoom"><button type="button" data-zoom="out" aria-label="Уменьшить">−</button><output id="day2-zoom">100%</output><button type="button" data-zoom="in" aria-label="Увеличить">+</button></div></div><div class="reader-frame"><img id="day2-leaf-image" alt=""></div><p class="reader-caption" id="reader-note"></p><div class="reader-nav"><button type="button" id="leaf-prev"></button><button type="button" id="leaf-next"></button></div></div>
+      </section>
+    </main>
+  </div>
+</section>
+<script>
+(() => {
+  const root=document.getElementById('day2-guide');
+  const params=new URLSearchParams(location.search);
+  let lang=params.get('lang')==='ru'?'ru':'tt', set='three', leaf=6, zoom=1;
+  const assets={base:[1,2,3,4,5,6].map(i=>`prayer-leaf-${String(i).padStart(2,'0')}.jpg`),three:['prayer-three-07.jpg','prayer-three-08.jpg'],four:['prayer-four-07.jpg','prayer-four-08.jpg','prayer-four-09.jpg','prayer-four-10.jpg'],tamam:'prayer-tamam.jpg'};
+  const sheets=type=>[...assets.base,...assets[type],assets.tamam];
+  const safe=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  const copy={
+    tt:{kicker:'Электрон кулланма',coverTitle:'Намаз уку<br>җиңел',coverSubtitle:'Намаз читать легко',days:['Беренче көн','Икенче көн','Өченче көн'],intro:'Фарз намазларны өйрәнәбез',recapTitle:'Беренче көнне өйрәнгәннәрне искә төшерәбез',recap:'Ике рәкәгатьле намазның битләрен намазлык тирәсендә ничек урнаштырганыбызны карыйбыз.',revisit:'Беренче көннең битләрен ачабыз',rakaatTitle:'Бер рәкәгать нәрсә ул?',rakaatIntro:'Рәкәгать «Фатиха» сүрәсен укудан башлана.',steps:['«Фатиха» сүрәсен укыйбыз','Рөкүгъ кылабыз','Рөкүгътан тураябыз','Беренче сәҗдәне кылабыз','Икенче сәҗдәне кылабыз'],rakaatEnd:'Икенче сәҗдәдән соң киләсе рәкәгатькә күчәбез яки утырабыз: беренче утыру яисә ахыргы утыру.',rakaatDetail:'Өч һәм дүрт рәкәгатьле намазда икенче рәкәгатьтән соң беренче утыру; соңгы рәкәгатьтән соң ахыргы утыру була.',rakaatSource:'«Азбука фикха», 37–38 нче битләр.',fardTitle:'Биш вакыт фарз намаз',fardIntro:'Бүген биш вакыт намазның фарз рәкәгатьләрен өйрәнәбез.',heads:['Намаз','Вакыт','Фарз'],rows:[['Иртәнге','Иртән','2'],['Өйлә','Көндез','4'],['Икенде','Төштән соң','4'],['Ахшам','Кояш баткач','3'],['Ястү','Кичен','4']],timeNote:'Төгәл вакытны үз шәһәребезнең намаз календареннән карыйбыз. Рәкәгать саны — «Азбука фикха», 38 нче бит; вакытлар — 43 нче бит.',layoutTitle:'Ике рәкәгатькә битләр өстибез',layoutIntro:'Өч рәкәгать өчен тагын ике бит, дүрт рәкәгать өчен тагын дүрт бит өстибез. «Тәмам» бите аерым кала.',setButtons:['Өч рәкәгать','Дүрт рәкәгать'],layoutNames:{three:'Өч рәкәгать: 8 бит + «Тәмам»',four:'Дүрт рәкәгать: 10 бит + «Тәмам»'},layoutDescriptions:{three:'1–4 нче битләр өстә, 5 нчесе сулда, 6–8 нчеләре һәм «Тәмам» уңда.',four:'1–4 нче битләр өстә, 5–7 нчеләре сулда, 8–10 нчылары һәм «Тәмам» уңда.'},layoutCaption:'Битне сайлыйбыз — түбәндә зурайтып укыйбыз.',readerTitle:'Битләрне тәртип белән укыйбыз',readerNote:'«+» белән зурайтабыз; битне бармак белән күчереп укыйбыз.',prev:'Алдагы бит',next:'Киләсе бит',tamam:'Тәмам',leaf:'Бит'},
+    ru:{kicker:'Электронное пособие',coverTitle:'Намаз читать<br>легко',coverSubtitle:'Намаз уку җиңел',days:['Первый день','Второй день','Третий день'],intro:'Изучаем обязательные намазы',recapTitle:'Вспоминаем первый день',recap:'Посмотрим, как мы располагали листы двухракаатного намаза вокруг коврика.',revisit:'Открываем листы первого дня',rakaatTitle:'Что такое один ракаат?',rakaatIntro:'Ракаат начинается с чтения «Фатихи».',steps:['Читаем суру «Фатиха»','Совершаем поясной поклон','Выпрямляемся','Совершаем первый земной поклон','Совершаем второй земной поклон'],rakaatEnd:'После второго земного поклона переходим к следующему ракаату или к сидению — первому либо заключительному.',rakaatDetail:'После второго ракаата намаза из трёх или четырёх бывает первое сидение; после последнего ракаата — заключительное.',rakaatSource:'«Азбука фикха», с. 37–38.',fardTitle:'Пять ежедневных фарз-намазов',fardIntro:'Сегодня изучаем фарз-ракааты пяти ежедневных намазов.',heads:['Намаз','Когда','Фарз'],rows:[['Утренний','Утром','2'],['Полуденный','Днём','4'],['Послеполуденный','После полудня','4'],['Вечерний','После заката','3'],['Ночной','Ночью','4']],timeNote:'Точное время смотрим в календаре намаза для своего города. Число ракаатов — «Азбука фикха», с. 38; время — с. 43.',layoutTitle:'Добавляем листы к двум ракаатам',layoutIntro:'Для трёх ракаатов добавляем два листа, для четырёх — четыре. Лист «Тамам» остаётся отдельным.',setButtons:['Три ракаата','Четыре ракаата'],layoutNames:{three:'Три ракаата: 8 листов + «Тамам»',four:'Четыре ракаата: 10 листов + «Тамам»'},layoutDescriptions:{three:'Листы 1–4 сверху, лист 5 слева, листы 6–8 и «Тамам» справа.',four:'Листы 1–4 сверху, листы 5–7 слева, листы 8–10 и «Тамам» справа.'},layoutCaption:'Выбираем лист — он откроется крупно ниже.',readerTitle:'Читаем листы по порядку',readerNote:'Листы каталога пока на татарском языке. Увеличиваем кнопкой «+» и перемещаем пальцем.',prev:'Предыдущий лист',next:'Следующий лист',tamam:'Тамам',leaf:'Лист'}
+  };
+  const $=id=>root.querySelector(`#${id}`);
+  const stepImages=['prayer-qiyam.png','prayer-ruku.png','prayer-rise.png','prayer-sujud.png','prayer-sujud.png'];
+  function miniButton(src){return `<span class="layout-leaf"><img src="${src}" alt="" loading="lazy"></span>`;}
+  function paintRecap(){const files=[...assets.base,assets.tamam];$('recap-top').innerHTML=files.slice(0,4).map(miniButton).join('');$('recap-left').innerHTML=miniButton(files[4]);$('recap-right').innerHTML=files.slice(5).map(miniButton).join('');}
+  function layoutButton(i,files){const n=i===files.length-1?copy[lang].tamam:String(i+1);return `<button type="button" class="layout-leaf" data-leaf="${i}" aria-label="${safe(copy[lang].leaf)} ${safe(n)}"><img src="${files[i]}" alt="" loading="lazy"><span class="leaf-index ${i===files.length-1?'tamam-index':''}">${safe(n)}</span></button>`;}
+  function renderLeaf(){const words=copy[lang],files=sheets(set),last=files.length-1;$('day2-leaf-title').textContent=leaf===last?words.tamam:`${words.leaf} ${leaf+1}`;const img=$('day2-leaf-image');img.src=files[leaf];img.alt=$('day2-leaf-title').textContent;img.style.width=`${zoom*100}%`;$('day2-zoom').textContent=`${Math.round(zoom*100)}%`;$('leaf-prev').disabled=leaf===0;$('leaf-next').disabled=leaf===last;root.querySelectorAll('[data-leaf]').forEach(b=>b.setAttribute('aria-current',String(Number(b.dataset.leaf)===leaf)));root.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.tab)===leaf)));}
+  function renderLayout(){const words=copy[lang],files=sheets(set);$('layout-title').textContent=words.layoutNames[set];$('layout-copy').textContent=words.layoutDescriptions[set];root.querySelectorAll('[data-set]').forEach((b,i)=>{b.textContent=words.setButtons[i];b.setAttribute('aria-pressed',String(b.dataset.set===set));});$('layout-top').innerHTML=[0,1,2,3].map(i=>layoutButton(i,files)).join('');const left=set==='three'?[4]:[4,5,6],right=set==='three'?[5,6,7,8]:[7,8,9,10];$('layout-left').innerHTML=left.map(i=>layoutButton(i,files)).join('');$('layout-right').innerHTML=right.map(i=>layoutButton(i,files)).join('');$('day2-leaf-tabs').innerHTML=files.map((_,i)=>`<button type="button" data-tab="${i}">${i===files.length-1?safe(words.tamam):i+1}</button>`).join('');root.querySelectorAll('[data-leaf],[data-tab]').forEach(b=>b.addEventListener('click',()=>{leaf=Number(b.dataset.leaf??b.dataset.tab);zoom=1;renderLeaf();$('day2-reader').scrollIntoView({block:'start'});}));renderLeaf();}
+  function render(){const t=copy[lang];root.lang=lang;document.documentElement.lang=lang;document.title=`${t.days[1]} · ${lang==='tt'?'Намаз уку җиңел':'Намаз читать легко'}`;root.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));$('kicker').textContent=t.kicker;$('cover-title').innerHTML=t.coverTitle;$('cover-subtitle').textContent=t.coverSubtitle;$('day1-link').textContent=t.days[0];$('day1-link').href=`index.html?lang=${lang}`;$('day2-label').textContent=t.days[1];$('day3-label').textContent=t.days[2];$('day-heading').textContent=t.days[1];$('day-intro').textContent=t.intro;$('recap-heading').textContent=t.recapTitle;$('recap-copy').textContent=t.recap;$('day1-prayer-link').textContent=t.revisit;$('day1-prayer-link').href=`index.html?part=prayer&lang=${lang}#day1-start`;$('rakaat-heading').textContent=t.rakaatTitle;$('rakaat-intro').textContent=t.rakaatIntro;$('rakaat-steps').innerHTML=t.steps.map((step,i)=>`<article class="rakaat-step"><img src="${stepImages[i]}" alt="" loading="lazy"><b><span>${i+1}</span>${safe(step)}</b></article>`).join('');$('rakaat-end').textContent=t.rakaatEnd;$('rakaat-end-detail').textContent=t.rakaatDetail;$('rakaat-source').textContent=t.rakaatSource;$('fard-heading').textContent=t.fardTitle;$('fard-intro').textContent=t.fardIntro;$('fard-head').innerHTML=`<tr>${t.heads.map(x=>`<th>${safe(x)}</th>`).join('')}</tr>`;$('fard-body').innerHTML=t.rows.map(row=>`<tr><td><strong>${safe(row[0])}</strong></td><td>${safe(row[1])}</td><td class="count">${row[2]}</td></tr>`).join('');$('time-note').textContent=t.timeNote;$('layout-heading').textContent=t.layoutTitle;$('layout-intro').textContent=t.layoutIntro;$('layout-caption').textContent=t.layoutCaption;$('reader-heading').textContent=t.readerTitle;$('reader-note').textContent=t.readerNote;$('leaf-prev').textContent=`‹ ${t.prev}`;$('leaf-next').textContent=`${t.next} ›`;renderLayout();}
+  root.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);render();}));
+  root.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{set=b.dataset.set;leaf=6;zoom=1;renderLayout();}));
+  $('leaf-prev').addEventListener('click',()=>{if(leaf>0){leaf--;zoom=1;renderLeaf();}});
+  $('leaf-next').addEventListener('click',()=>{if(leaf<sheets(set).length-1){leaf++;zoom=1;renderLeaf();}});
+  root.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{zoom=Math.min(3,Math.max(1,zoom+(b.dataset.zoom==='in'?.5:-.5)));renderLeaf();}));
+  paintRecap();render();
+})();
+</script>
+</body>
+</html>

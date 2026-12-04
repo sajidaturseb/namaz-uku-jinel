@@ -33,7 +33,8 @@
   .guide-title { font:700 clamp(42px,7vw,68px)/1.05 Georgia,'Times New Roman',serif; letter-spacing:-.03em; margin:0; }
   .guide-subtitle { margin:10px 0 0; font-size:clamp(17px,2.6vw,23px); color:#e6f7f2; }
   .guide-days { display:flex; flex-wrap:wrap; gap:7px; }
-  .guide-days span { background:#ffffff2b; padding:7px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+  .guide-days span,.guide-days a,.guide-days strong { display:inline-flex;align-items:center;min-height:35px;background:#ffffff2b; color:#fff; padding:7px 10px; border-radius:999px; font-size:14px; font-weight:700; text-decoration:none; }
+  .guide-days strong { background:#fff; color:#075e65; }
   .guide-body { padding:clamp(18px,4vw,38px); background:radial-gradient(circle at 95% 7%,#b8ede5,transparent 32%),var(--pale); font-size:18px; font-weight:600; }
   .guide-heading { margin:0 0 6px; font:700 clamp(34px,5vw,46px)/1.1 Georgia,serif; }
   .guide-intro { margin:0 0 23px; line-height:1.4; max-width:690px; font-size:21px; font-weight:700; }
@@ -168,11 +169,11 @@
     <header class="guide-cover">
       <div class="cover-top"><span class="guide-kicker" data-t="kicker">Электрон кулланма</span><div class="language-switch" role="group" aria-label="Язык / Тел"><button type="button" data-lang="tt" aria-pressed="true">Татарча</button><button type="button" data-lang="ru" aria-pressed="false">Русский</button></div></div>
       <div><h1 class="guide-title" data-t="title">Намаз уку<br>җиңел</h1><p class="guide-subtitle" data-t="subtitle">Намаз читать легко</p></div>
-      <div class="guide-days"><span data-t="day1">Беренче көн</span><span data-t="day2">Икенче көн</span><span data-t="day3">Өченче көн</span></div>
+      <nav class="guide-days" aria-label="Көннәр / Дни"><strong data-t="day1" aria-current="page">Беренче көн</strong><a data-day2-link data-t="day2" href="day2.html?lang=tt">Икенче көн</a><span data-t="day3">Өченче көн</span></nav>
     </header>
     <main class="guide-body" id="day1-start">
       <h2 class="guide-heading" data-t="heading">Беренче көн</h2>
-      <div class="day-part-tabs" role="group" aria-label="Части первого дня"><a href="?part=purification&amp;lang=tt&amp;v=514331a13d91#day1-start" data-part="purification"><b>1</b><span>Пакьләнү</span><i class="part-arrow" aria-hidden="true">›</i></a><a href="?part=prayer&amp;lang=tt&amp;v=514331a13d91#day1-start" data-part="prayer" aria-current="page"><b>2</b><span>Ике рәкәгатьле намазга күчәбез</span><i class="part-arrow" aria-hidden="true">›</i></a></div>
+      <div class="day-part-tabs" role="group" aria-label="Части первого дня"><a href="?part=purification&amp;lang=tt&amp;v=85565b73df66#day1-start" data-part="purification"><b>1</b><span>Пакьләнү</span><i class="part-arrow" aria-hidden="true">›</i></a><a href="?part=prayer&amp;lang=tt&amp;v=85565b73df66#day1-start" data-part="prayer" aria-current="page"><b>2</b><span>Ике рәкәгатьле намазга күчәбез</span><i class="part-arrow" aria-hidden="true">›</i></a></div>
       <div data-part-panel="purification" hidden>
       <p class="guide-intro" data-t="intro">Беренче өлеш · Намаз өчен пакьләнү</p>
       <div class="purpose-card"><p data-t="purposeWhy">«Тәһарәтсез кешенең намазын Аллаһ кабул итми, ул тәһарәт алганга кадәр».</p><small class="quote-source" data-t="quoteSource">Бохари, Мөслим · «Азбука фикха», 32 нче бит</small><p data-t="purposeWays">Пакьләнүнең төрләре: тәһарәт алу (вуду), госел (коену), тәяммүм (туфрак белән мәсех кылу).</p></div>
@@ -180,7 +181,7 @@
       <h3 class="section-title" data-t="section">Пакьләнү</h3>
       <div class="kind-tabs" role="group" aria-label="Виды очищения / Пакьләнү төрләре"><button type="button" data-kind="wudu" aria-pressed="true">Тәһарәт</button><button type="button" data-kind="ghusl" aria-pressed="false">Госел</button><button type="button" data-kind="tayammum" aria-pressed="false">Тәяммүм</button></div>
       <div id="guide-detail" aria-live="polite"></div>
-      <a href="?part=prayer&amp;lang=tt&amp;v=514331a13d91#day1-start" class="part-next" data-open-prayer>2 · Ике рәкәгатьле намаз ›</a>
+      <a href="?part=prayer&amp;lang=tt&amp;v=85565b73df66#day1-start" class="part-next" data-open-prayer>2 · Ике рәкәгатьле намаз ›</a>
       </div>
       <div data-part-panel="prayer">
         <p class="guide-intro" data-prayer-t="intro">Икенче өлеш · Ике рәкәгатьле намаз</p>
@@ -205,7 +206,7 @@
           <p class="reader-caption" data-prayer-t="readerCaption">Зурайту өчен «+» басыгыз. Уку өчен битне бармак белән күчерергә мөмкин.</p>
           <div class="reader-nav"><button type="button" data-leaf-prev>‹ <span data-prayer-t="prev">Алдагы бит</span></button><button type="button" data-leaf-next><span data-prayer-t="next">Киләсе бит</span> ›</button></div>
         </div>
-        <a href="?part=purification&amp;lang=tt&amp;v=514331a13d91#day1-start" class="part-next" data-open-purification>← <span data-prayer-t="back">Беренче өлешкә — пакьләнүгә</span></a>
+        <a href="?part=purification&amp;lang=tt&amp;v=85565b73df66#day1-start" class="part-next" data-open-purification>← <span data-prayer-t="back">Беренче өлешкә — пакьләнүгә</span></a>
       </div>
     </main>
   </div>
@@ -339,7 +340,7 @@
   };
   const saved=window.openai?.widgetState?.privateContent;
   const params=new URLSearchParams(window.location.search);
-  const pageVersion='514331a13d91';
+  const pageVersion='85565b73df66';
   const requestedPart=params.get('part');
   let language=params.get('lang')==='ru'?'ru':saved?.language==='ru'?'ru':'tt', kind=['wudu','ghusl','tayammum'].includes(saved?.kind)?saved.kind:'wudu';
   const defaultPart=['purification','prayer'].includes(requestedPart)?requestedPart:root.dataset.defaultPart;
@@ -394,6 +395,7 @@
     const words=ui[language], info=book[language][kind];
     root.lang=language;
     root.querySelectorAll('[data-t]').forEach(node => node.innerHTML=words[node.dataset.t]);
+    root.querySelector('[data-day2-link]').href=`day2.html?lang=${language}`;
     root.querySelectorAll('[data-lang]').forEach(node => node.setAttribute('aria-pressed',String(node.dataset.lang===language)));
     root.querySelectorAll('[data-kind]').forEach((node,i) => { const selected=node.dataset.kind===kind; node.innerHTML=`<span>${clean(words.kinds[i])}</span><small>${clean(selected?words.openNow:words.goTo[i])}${selected?'':' ›'}</small>`; node.setAttribute('aria-pressed',String(selected)); });
     const nextKinds=['wudu','ghusl','tayammum'].filter(value=>value!==kind);
