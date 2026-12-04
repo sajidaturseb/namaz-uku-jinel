@@ -191,16 +191,20 @@
     .rakaat-step:last-child{display:block}
     .rakaat-step:last-child img{width:100%;height:auto;max-height:320px;object-fit:contain;background:#f6efe3}
     .time-cards{display:grid;gap:13px;margin-top:18px}
-    .time-card{display:grid;grid-template-columns:102px minmax(0,1fr);align-items:center;gap:15px;padding:12px;border:2px solid #86c3b9;border-radius:16px;background:#f4fcf9}
+    .time-card{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:15px;padding:12px;border:2px solid #86c3b9;border-radius:16px;background:#f4fcf9}
     .time-card:nth-child(even){background:#fff5e6;border-color:#e3bd8d}
     .time-card strong{display:block;color:#073f48;font-size:21px}
     .time-card p{margin:5px 0 0;font-weight:700;font-size:17px}
-    .sky{position:relative;display:block;width:100%;height:70px;border-radius:12px;overflow:hidden;background:linear-gradient(#bfe5e9 0 68%,#e8d5a5 68%)}
-    .sky:before{content:'';position:absolute;width:32px;height:32px;border-radius:50%;left:calc(50% - 16px);top:var(--sun-top,8px);background:#f9c353;box-shadow:0 0 18px #ffce70}
-    .sky:after{content:'';position:absolute;left:0;right:0;top:68%;height:3px;background:#a07455}
-    .sky.dawn{--sun-top:38px;background:linear-gradient(#465783,#e9a48d 68%,#d2b68b 68%)}
-    .sky.noon{--sun-top:0px}.sky.asr{--sun-top:17px}.sky.sunset{--sun-top:40px;background:linear-gradient(#f0a077,#f5bd81 68%,#dfba90 68%)}
-    .sky.night{--sun-top:70px;background:linear-gradient(#273b69,#a780a2 68%,#b99799 68%)}
+    .sky{position:relative;display:block;width:100%;height:82px;border:1px solid #679e97;border-radius:12px;overflow:hidden;background:#76cbd7 url('prayer-time-landscape-v2.png') center center/cover no-repeat;box-shadow:inset 0 0 0 1px #fff9,0 3px 9px #17596435}
+    .sky:before{content:'';position:absolute;width:26px;height:26px;border-radius:50%;left:calc(45% - 13px);top:var(--sun-top,3px);background:radial-gradient(circle at 42% 38%,#fffef5 0 35%,#fff1af 62%,#ffc85f 100%);box-shadow:0 0 0 4px #fff0a25c,0 0 17px 6px #ffdb7bb8}
+    .sky.predawn{background-image:radial-gradient(circle at 23% 18%,#fff7da 0 1px,transparent 2px),linear-gradient(#10234ba3,#d0845e91),url('prayer-time-landscape-v2.png')}
+    .sky.predawn:before,.sky.night:before{display:none}
+    .sky.sunrise{--sun-top:23px;background-image:linear-gradient(#7161953b,#eb8d5391),url('prayer-time-landscape-v2.png')}
+    .sky.noon{--sun-top:3px}
+    .sky.asr{--sun-top:13px;background-image:linear-gradient(#f6ba5a0d,#f3aa5e54),url('prayer-time-landscape-v2.png')}
+    .sky.risen{--sun-top:14px;background-image:linear-gradient(#6f8baf30,#f5b88370),url('prayer-time-landscape-v2.png')}
+    .sky.sunset{--sun-top:23px;background-image:linear-gradient(#ee6b5470,#f39d518c),url('prayer-time-landscape-v2.png')}
+    .sky.night{background-image:radial-gradient(circle at 25% 18%,#fff7da 0 1px,transparent 2px),radial-gradient(circle at 67% 22%,#fff7da 0 1px,transparent 2px),linear-gradient(#0e1d45d9,#5b3a65b8),url('prayer-time-landscape-v2.png')}
     .time-arrow{color:#a33655;font-weight:900;white-space:nowrap}
     .shadow-diagram{margin:15px 0;padding:12px;border:2px solid #e5bb6f;border-radius:14px;background:#fff7df}
     .shadow-diagram svg{display:block;width:100%;max-height:220px}
@@ -293,7 +297,7 @@
       rows: [['Иртәнге', '2'], ['Өйлә', '4'], ['Икенде', '4'], ['Ахшам', '3'], ['Ястү', '4']],
       timesTitle: 'Намаз вакытлары', timesIntro: 'Кояшның торышына карап, һәр намаз вакытының башын һәм ахырын күрәбез.',
       timeRows: [
-        ['Иртәнге', 'Таң ату', 'Кояш чыга башлау', 'dawn'],
+        ['Иртәнге', 'Таң ату', 'Кояш чыга башлаганчы', 'predawn'],
         ['Өйлә', 'Кояш зәвәлдән авышу', 'Икенде вакыты керү', 'noon'],
         ['Икенде', 'Күләгә ике озынлыкка җитү', 'Кояш баю', 'asr'],
         ['Ахшам', 'Кояш баю', 'Ястү вакыты керү', 'sunset'],
@@ -302,9 +306,9 @@
       shadowTitle: 'Икенде башлануы: зәвәл күләгәсе + әйбернең ике озынлыгы.',
       shadowLegend: 'Сары — зәвәл күләгәсе; зәңгәрсу ике өлеш — әйбер озынлыгы икешәр тапкыр.',
       forbiddenTitle: 'Намаз уку тыелган 3 вакыт',
-      forbidden: [['Кояш чыкканда', 'dawn'], ['Зәвәл вакытында', 'noon'], ['Кояш баеганда', 'sunset']],
+      forbidden: [['Кояш чыкканда', 'sunrise'], ['Зәвәл вакытында', 'noon'], ['Кояш баеганда', 'sunset']],
       undesiredTitle: 'Намаз уку мәкруһ булган 2 вакыт',
-      undesired: [['Иртәнге намаздан соң, кояш күтәрелгәнче', 'dawn'], ['Икенде намазыннан соң, кояш баеп беткәнче', 'sunset']],
+      undesired: [['Иртәнге намаздан соң, кояш чыгып, сөңге буе күтәрелгәнче', 'risen'], ['Икенде намазыннан соң, кояш баеп беткәнче', 'asr']],
       calendar: 'Төгәл вакытны үз шәһәребезнең намаз календареннән карыйбыз. Аны, мәсәлән, мәчеттән алырга була.',
       layoutIntro: {
         three: 'Ике рәкәгатьле намаз нигезендә өч рәкәгатьле намазны өйрәнәбез. Тагын ике бит өстибез.',
@@ -331,7 +335,7 @@
       rows: [['Утренний', '2'], ['Полуденный', '4'], ['Послеполуденный', '4'], ['Вечерний', '3'], ['Ночной', '4']],
       timesTitle: 'Время намазов', timesIntro: 'По положению солнца видим, когда начинается и заканчивается время каждого намаза.',
       timeRows: [
-        ['Утренний', 'Истинный рассвет', 'Восход солнца', 'dawn'],
+        ['Утренний', 'Истинный рассвет', 'До начала восхода солнца', 'predawn'],
         ['Полуденный', 'Солнце прошло зенит', 'Начало послеполуденного', 'noon'],
         ['Послеполуденный', 'Тень достигла двух длин предмета', 'Закат солнца', 'asr'],
         ['Вечерний', 'Закат солнца', 'Начало ночного', 'sunset'],
@@ -340,9 +344,9 @@
       shadowTitle: 'Начало послеполуденного: полуденная тень + две длины предмета.',
       shadowLegend: 'Золотая часть — полуденная тень; две бирюзовые части — две длины предмета.',
       forbiddenTitle: '3 времени, когда намаз читать нельзя',
-      forbidden: [['Во время восхода солнца', 'dawn'], ['Когда солнце в зените', 'noon'], ['Во время заката солнца', 'sunset']],
+      forbidden: [['Во время восхода солнца', 'sunrise'], ['Когда солнце в зените', 'noon'], ['Во время заката солнца', 'sunset']],
       undesiredTitle: '2 нежелательных времени',
-      undesired: [['После утреннего намаза, пока солнце не поднялось', 'dawn'], ['После послеполуденного намаза до заката', 'sunset']],
+      undesired: [['После утреннего намаза, пока солнце не поднялось на высоту копья', 'risen'], ['После послеполуденного намаза до заката', 'asr']],
       calendar: 'Точное время намаза для своего города узнаём по календарю намазов. Его можно получить, например, в мечети.',
       layoutIntro: {
         three: 'На основе двухракаатного намаза учимся читать трёхракаатный. Добавляем ещё два листа.',
