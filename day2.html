@@ -168,8 +168,6 @@
     .rakaat-step img{display:block;width:100%;height:145px;object-fit:cover}
     .rakaat-step b{display:flex;align-items:center;gap:11px;font-size:21px;line-height:1.24;padding:12px 16px 12px 0}
     .rakaat-step b span{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:11px;background:#bc455e;color:#fff;font-size:19px}
-    .rakaat-end{padding:18px;border-radius:16px;background:linear-gradient(115deg,#075d69,#0d9e99);color:#fff;font-size:20px;font-weight:850;line-height:1.4}
-    .rakaat-end small{display:block;margin-top:9px;color:#dbf7ed;font-size:15px;font-weight:650}
     .fard-table-wrap{overflow-x:auto;border:2px solid #6bb8b1;border-radius:17px}
     .fard-table{width:100%;border-collapse:collapse;text-align:left;background:#fff;font-size:18px;line-height:1.3}
     .fard-table th{padding:12px 11px;background:#087e82;color:#fff;font-size:16px}
@@ -178,10 +176,6 @@
     .fard-table .count{text-align:center;font-size:26px;font-weight:900;color:#a63b56}
     .fard-table button{min-width:44px;padding:6px 10px;border:2px solid #0b6971;border-radius:10px;background:#fff;color:#075e65;font-weight:850}
     .fard-table button:hover,.fard-table button:focus-visible{background:#0b6971;color:#fff}
-    .source-note{margin-top:11px!important;font-size:15px;color:#42636a;font-weight:650}
-    .layout-choice{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
-    .layout-choice button{min-height:49px;padding:9px 15px;border:2px solid #8abfb6;border-radius:12px;background:#fff;color:#074f59;font-size:17px;font-weight:800}
-    .layout-choice button[aria-pressed="true"]{background:#aa3854;border-color:#8e2a45;color:#fff}
     .day2-layout .layout-leaf{cursor:pointer}
     .day2-layout .layout-top{width:94%}
     .day2-reader{margin-top:22px}
@@ -190,6 +184,33 @@
     .day2-recap .layout-board{max-width:620px}
     .day2-recap .layout-leaf{pointer-events:none}
     .day2-recap .layout-leaf .leaf-index{display:none}
+    .rakaat-note{margin:0 16px 16px;padding:12px 14px;border-radius:12px;background:#fff9e9;color:#0a4850;font-weight:750}
+    .rakaat-note p{margin:0 0 7px}
+    .rakaat-note p:last-child{margin-bottom:0}
+    .rakaat-choice{margin:-5px 0;text-align:center;color:#a33655;font-size:21px;font-weight:900}
+    .rakaat-step:last-child{display:block}
+    .rakaat-step:last-child img{width:100%;height:auto;max-height:320px;object-fit:contain;background:#f6efe3}
+    .time-cards{display:grid;gap:13px;margin-top:18px}
+    .time-card{display:grid;grid-template-columns:102px minmax(0,1fr);align-items:center;gap:15px;padding:12px;border:2px solid #86c3b9;border-radius:16px;background:#f4fcf9}
+    .time-card:nth-child(even){background:#fff5e6;border-color:#e3bd8d}
+    .time-card strong{display:block;color:#073f48;font-size:21px}
+    .time-card p{margin:5px 0 0;font-weight:700;font-size:17px}
+    .sky{position:relative;display:block;width:100%;height:70px;border-radius:12px;overflow:hidden;background:linear-gradient(#bfe5e9 0 68%,#e8d5a5 68%)}
+    .sky:before{content:'';position:absolute;width:32px;height:32px;border-radius:50%;left:calc(50% - 16px);top:var(--sun-top,8px);background:#f9c353;box-shadow:0 0 18px #ffce70}
+    .sky:after{content:'';position:absolute;left:0;right:0;top:68%;height:3px;background:#a07455}
+    .sky.dawn{--sun-top:38px;background:linear-gradient(#465783,#e9a48d 68%,#d2b68b 68%)}
+    .sky.noon{--sun-top:0px}.sky.asr{--sun-top:17px}.sky.sunset{--sun-top:40px;background:linear-gradient(#f0a077,#f5bd81 68%,#dfba90 68%)}
+    .sky.night{--sun-top:70px;background:linear-gradient(#273b69,#a780a2 68%,#b99799 68%)}
+    .time-arrow{color:#a33655;font-weight:900;white-space:nowrap}
+    .shadow-diagram{margin:15px 0;padding:12px;border:2px solid #e5bb6f;border-radius:14px;background:#fff7df}
+    .shadow-diagram svg{display:block;width:100%;max-height:220px}
+    .shadow-diagram figcaption{margin-top:7px;color:#0a4850;font-size:16px;font-weight:800;text-align:center}
+    .time-warning{margin-top:22px;padding-top:16px;border-top:3px solid #d4e8df}
+    .time-warning h4{margin:0 0 10px;color:#953151;font-size:23px}
+    .time-warning.undesired h4{color:#91601c}
+    .time-warning .time-card{margin:8px 0}
+    .time-warning .time-card strong{font-size:18px}
+    .time-calendar{margin-top:20px!important;padding:13px 15px;border-left:7px solid #087e82;border-radius:0 12px 12px 0;background:#e9f8f4;font-size:17px;font-weight:750}
     @media(max-width:620px){
       .guide-body{padding:15px}
       .day2-section{padding:15px}
@@ -201,6 +222,8 @@
       .fard-table th{font-size:14px}
       .fard-table .count{font-size:23px}
       .day2-section h3{font-size:29px}
+      .time-card{grid-template-columns:82px minmax(0,1fr);gap:10px}
+      .time-card strong{font-size:18px}.time-card p{font-size:16px}
     }
   </style>
 </head>
@@ -223,49 +246,222 @@
       <section class="day2-section" id="one-rakaat">
         <h3 id="rakaat-heading"></h3><p class="day2-highlight" id="rakaat-intro"></p>
         <div class="rakaat-flow" id="rakaat-steps"></div>
-        <div class="rakaat-end"><span id="rakaat-end"></span><small id="rakaat-end-detail"></small></div>
-        <p class="source-note" id="rakaat-source"></p>
       </section>
       <section class="day2-section" id="fard-prayers">
         <h3 id="fard-heading"></h3><p id="fard-intro"></p>
         <div class="fard-table-wrap"><table class="fard-table"><thead id="fard-head"></thead><tbody id="fard-body"></tbody></table></div>
-        <p class="source-note" id="time-note"></p>
       </section>
-      <section class="day2-section" id="extended-layout">
-        <h3 id="layout-heading"></h3><p id="layout-intro"></p>
-        <div class="layout-choice" role="group" aria-label="Количество ракаатов"><button type="button" data-set="three"></button><button type="button" data-set="four"></button></div>
-        <div class="prayer-layout day2-layout"><h4 id="layout-title"></h4><p id="layout-copy"></p><div class="layout-board"><div class="layout-top" id="layout-top"></div><div class="layout-lower"><div class="layout-side" id="layout-left"></div><img class="layout-rug" src="prayer-rug-web-tight.jpg" alt=""><div class="layout-side" id="layout-right"></div></div></div><p class="layout-caption" id="layout-caption"></p></div>
-        <div class="prayer-reader day2-reader" id="day2-reader"><h4 id="reader-heading"></h4><div class="leaf-tabs" id="day2-leaf-tabs"></div><div class="reader-top"><strong id="day2-leaf-title"></strong><div class="reader-zoom"><button type="button" data-zoom="out" aria-label="Уменьшить">−</button><output id="day2-zoom">100%</output><button type="button" data-zoom="in" aria-label="Увеличить">+</button></div></div><div class="reader-frame"><img id="day2-leaf-image" alt=""></div><p class="reader-caption" id="reader-note"></p><div class="reader-nav"><button type="button" id="leaf-prev"></button><button type="button" id="leaf-next"></button></div></div>
+      <section class="day2-section" id="prayer-times">
+        <h3 id="times-heading"></h3><p id="times-intro"></p>
+        <div class="time-cards" id="time-cards"></div>
+        <figure class="shadow-diagram" id="shadow-diagram"></figure>
+        <div class="time-warning"><h4 id="forbidden-heading"></h4><div id="forbidden-cards"></div></div>
+        <div class="time-warning undesired"><h4 id="undesired-heading"></h4><div id="undesired-cards"></div></div>
+        <p class="time-calendar" id="time-calendar"></p>
       </section>
+      <div id="extended-layouts"></div>
     </main>
   </div>
 </section>
-<script>
-(() => {
-  const root=document.getElementById('day2-guide');
-  const params=new URLSearchParams(location.search);
-  let lang=params.get('lang')==='ru'?'ru':'tt', set='three', leaf=6, zoom=1;
-  const assets={base:[1,2,3,4,5,6].map(i=>`prayer-leaf-${String(i).padStart(2,'0')}.jpg`),three:['prayer-three-07.jpg','prayer-three-08.jpg'],four:['prayer-four-07.jpg','prayer-four-08.jpg','prayer-four-09.jpg','prayer-four-10.jpg'],tamam:'prayer-tamam.jpg'};
-  const sheets=type=>[...assets.base,...assets[type],assets.tamam];
-  const safe=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-  const copy={
-    tt:{kicker:'Электрон кулланма',coverTitle:'Намаз уку<br>җиңел',coverSubtitle:'Намаз читать легко',days:['Беренче көн','Икенче көн','Өченче көн'],intro:'Фарз намазларны өйрәнәбез',recapTitle:'Беренче көнне өйрәнгәннәрне искә төшерәбез',recap:'Ике рәкәгатьле намазның битләрен намазлык тирәсендә ничек урнаштырганыбызны карыйбыз.',revisit:'Беренче көннең битләрен ачабыз',rakaatTitle:'Бер рәкәгать нәрсә ул?',rakaatIntro:'Рәкәгать «Фатиха» сүрәсен укудан башлана.',steps:['«Фатиха» сүрәсен укыйбыз','Рөкүгъ кылабыз','Рөкүгътан тураябыз','Беренче сәҗдәне кылабыз','Икенче сәҗдәне кылабыз'],rakaatEnd:'Икенче сәҗдәдән соң киләсе рәкәгатькә күчәбез яки утырабыз: беренче утыру яисә ахыргы утыру.',rakaatDetail:'Өч һәм дүрт рәкәгатьле намазда икенче рәкәгатьтән соң беренче утыру; соңгы рәкәгатьтән соң ахыргы утыру була.',rakaatSource:'«Азбука фикха», 37–38 нче битләр.',fardTitle:'Биш вакыт фарз намаз',fardIntro:'Бүген биш вакыт намазның фарз рәкәгатьләрен өйрәнәбез.',heads:['Намаз','Вакыт','Фарз'],rows:[['Иртәнге','Иртән','2'],['Өйлә','Көндез','4'],['Икенде','Төштән соң','4'],['Ахшам','Кояш баткач','3'],['Ястү','Кичен','4']],timeNote:'Төгәл вакытны үз шәһәребезнең намаз календареннән карыйбыз. Рәкәгать саны — «Азбука фикха», 38 нче бит; вакытлар — 43 нче бит.',layoutTitle:'Ике рәкәгатькә битләр өстибез',layoutIntro:'Өч рәкәгать өчен тагын ике бит, дүрт рәкәгать өчен тагын дүрт бит өстибез. «Тәмам» бите аерым кала.',setButtons:['Өч рәкәгать','Дүрт рәкәгать'],layoutNames:{three:'Өч рәкәгать: 8 бит + «Тәмам»',four:'Дүрт рәкәгать: 10 бит + «Тәмам»'},layoutDescriptions:{three:'1–4 нче битләр өстә, 5 нчесе сулда, 6–8 нчеләре һәм «Тәмам» уңда.',four:'1–4 нче битләр өстә, 5–7 нчеләре сулда, 8–10 нчылары һәм «Тәмам» уңда.'},layoutCaption:'Битне сайлыйбыз — түбәндә зурайтып укыйбыз.',readerTitle:'Битләрне тәртип белән укыйбыз',readerNote:'«+» белән зурайтабыз; битне бармак белән күчереп укыйбыз.',prev:'Алдагы бит',next:'Киләсе бит',tamam:'Тәмам',leaf:'Бит'},
-    ru:{kicker:'Электронное пособие',coverTitle:'Намаз читать<br>легко',coverSubtitle:'Намаз уку җиңел',days:['Первый день','Второй день','Третий день'],intro:'Изучаем обязательные намазы',recapTitle:'Вспоминаем первый день',recap:'Посмотрим, как мы располагали листы двухракаатного намаза вокруг коврика.',revisit:'Открываем листы первого дня',rakaatTitle:'Что такое один ракаат?',rakaatIntro:'Ракаат начинается с чтения «Фатихи».',steps:['Читаем суру «Фатиха»','Совершаем поясной поклон','Выпрямляемся','Совершаем первый земной поклон','Совершаем второй земной поклон'],rakaatEnd:'После второго земного поклона переходим к следующему ракаату или к сидению — первому либо заключительному.',rakaatDetail:'После второго ракаата намаза из трёх или четырёх бывает первое сидение; после последнего ракаата — заключительное.',rakaatSource:'«Азбука фикха», с. 37–38.',fardTitle:'Пять ежедневных фарз-намазов',fardIntro:'Сегодня изучаем фарз-ракааты пяти ежедневных намазов.',heads:['Намаз','Когда','Фарз'],rows:[['Утренний','Утром','2'],['Полуденный','Днём','4'],['Послеполуденный','После полудня','4'],['Вечерний','После заката','3'],['Ночной','Ночью','4']],timeNote:'Точное время смотрим в календаре намаза для своего города. Число ракаатов — «Азбука фикха», с. 38; время — с. 43.',layoutTitle:'Добавляем листы к двум ракаатам',layoutIntro:'Для трёх ракаатов добавляем два листа, для четырёх — четыре. Лист «Тамам» остаётся отдельным.',setButtons:['Три ракаата','Четыре ракаата'],layoutNames:{three:'Три ракаата: 8 листов + «Тамам»',four:'Четыре ракаата: 10 листов + «Тамам»'},layoutDescriptions:{three:'Листы 1–4 сверху, лист 5 слева, листы 6–8 и «Тамам» справа.',four:'Листы 1–4 сверху, листы 5–7 слева, листы 8–10 и «Тамам» справа.'},layoutCaption:'Выбираем лист — он откроется крупно ниже.',readerTitle:'Читаем листы по порядку',readerNote:'Листы каталога пока на татарском языке. Увеличиваем кнопкой «+» и перемещаем пальцем.',prev:'Предыдущий лист',next:'Следующий лист',tamam:'Тамам',leaf:'Лист'}
+<script>(() => {
+  const root = document.getElementById('day2-guide');
+  const $ = id => root.querySelector(`#${id}`);
+  const safe = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  const params = new URLSearchParams(location.search);
+  let language = params.get('lang') === 'ru' ? 'ru' : 'tt';
+  const state = { three: { leaf: 0, zoom: 1 }, four: { leaf: 0, zoom: 1 } };
+  const assets = {
+    base: [1, 2, 3, 4, 5, 6].map(i => `prayer-leaf-${String(i).padStart(2, '0')}.jpg`),
+    three: ['prayer-three-07.jpg', 'prayer-three-08.jpg'],
+    four: ['prayer-four-07.jpg', 'prayer-four-08.jpg', 'prayer-four-09.jpg', 'prayer-four-10.jpg'],
+    tamam: 'prayer-tamam.jpg'
   };
-  const $=id=>root.querySelector(`#${id}`);
-  const stepImages=['prayer-qiyam.png','prayer-ruku.png','prayer-rise.png','prayer-sujud.png','prayer-sujud.png'];
-  function miniButton(src){return `<span class="layout-leaf"><img src="${src}" alt="" loading="lazy"></span>`;}
-  function paintRecap(){const files=[...assets.base,assets.tamam];$('recap-top').innerHTML=files.slice(0,4).map(miniButton).join('');$('recap-left').innerHTML=miniButton(files[4]);$('recap-right').innerHTML=files.slice(5).map(miniButton).join('');}
-  function layoutButton(i,files){const n=i===files.length-1?copy[lang].tamam:String(i+1);return `<button type="button" class="layout-leaf" data-leaf="${i}" aria-label="${safe(copy[lang].leaf)} ${safe(n)}"><img src="${files[i]}" alt="" loading="lazy"><span class="leaf-index ${i===files.length-1?'tamam-index':''}">${safe(n)}</span></button>`;}
-  function renderLeaf(){const words=copy[lang],files=sheets(set),last=files.length-1;$('day2-leaf-title').textContent=leaf===last?words.tamam:`${words.leaf} ${leaf+1}`;const img=$('day2-leaf-image');img.src=files[leaf];img.alt=$('day2-leaf-title').textContent;img.style.width=`${zoom*100}%`;$('day2-zoom').textContent=`${Math.round(zoom*100)}%`;$('leaf-prev').disabled=leaf===0;$('leaf-next').disabled=leaf===last;root.querySelectorAll('[data-leaf]').forEach(b=>b.setAttribute('aria-current',String(Number(b.dataset.leaf)===leaf)));root.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.tab)===leaf)));}
-  function renderLayout(){const words=copy[lang],files=sheets(set);$('layout-title').textContent=words.layoutNames[set];$('layout-copy').textContent=words.layoutDescriptions[set];root.querySelectorAll('[data-set]').forEach((b,i)=>{b.textContent=words.setButtons[i];b.setAttribute('aria-pressed',String(b.dataset.set===set));});$('layout-top').innerHTML=[0,1,2,3].map(i=>layoutButton(i,files)).join('');const left=set==='three'?[4]:[4,5,6],right=set==='three'?[5,6,7,8]:[7,8,9,10];$('layout-left').innerHTML=left.map(i=>layoutButton(i,files)).join('');$('layout-right').innerHTML=right.map(i=>layoutButton(i,files)).join('');$('day2-leaf-tabs').innerHTML=files.map((_,i)=>`<button type="button" data-tab="${i}">${i===files.length-1?safe(words.tamam):i+1}</button>`).join('');root.querySelectorAll('[data-leaf],[data-tab]').forEach(b=>b.addEventListener('click',()=>{leaf=Number(b.dataset.leaf??b.dataset.tab);zoom=1;renderLeaf();$('day2-reader').scrollIntoView({block:'start'});}));renderLeaf();}
-  function render(){const t=copy[lang];root.lang=lang;document.documentElement.lang=lang;document.title=`${t.days[1]} · ${lang==='tt'?'Намаз уку җиңел':'Намаз читать легко'}`;root.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));$('kicker').textContent=t.kicker;$('cover-title').innerHTML=t.coverTitle;$('cover-subtitle').textContent=t.coverSubtitle;$('day1-link').textContent=t.days[0];$('day1-link').href=`index.html?lang=${lang}`;$('day2-label').textContent=t.days[1];$('day3-label').textContent=t.days[2];$('day-heading').textContent=t.days[1];$('day-intro').textContent=t.intro;$('recap-heading').textContent=t.recapTitle;$('recap-copy').textContent=t.recap;$('day1-prayer-link').textContent=t.revisit;$('day1-prayer-link').href=`index.html?part=prayer&lang=${lang}#day1-start`;$('rakaat-heading').textContent=t.rakaatTitle;$('rakaat-intro').textContent=t.rakaatIntro;$('rakaat-steps').innerHTML=t.steps.map((step,i)=>`<article class="rakaat-step"><img src="${stepImages[i]}" alt="" loading="lazy"><b><span>${i+1}</span>${safe(step)}</b></article>`).join('');$('rakaat-end').textContent=t.rakaatEnd;$('rakaat-end-detail').textContent=t.rakaatDetail;$('rakaat-source').textContent=t.rakaatSource;$('fard-heading').textContent=t.fardTitle;$('fard-intro').textContent=t.fardIntro;$('fard-head').innerHTML=`<tr>${t.heads.map(x=>`<th>${safe(x)}</th>`).join('')}</tr>`;$('fard-body').innerHTML=t.rows.map(row=>`<tr><td><strong>${safe(row[0])}</strong></td><td>${safe(row[1])}</td><td class="count">${row[2]}</td></tr>`).join('');$('time-note').textContent=t.timeNote;$('layout-heading').textContent=t.layoutTitle;$('layout-intro').textContent=t.layoutIntro;$('layout-caption').textContent=t.layoutCaption;$('reader-heading').textContent=t.readerTitle;$('reader-note').textContent=t.readerNote;$('leaf-prev').textContent=`‹ ${t.prev}`;$('leaf-next').textContent=`${t.next} ›`;renderLayout();}
-  root.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);render();}));
-  root.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{set=b.dataset.set;leaf=6;zoom=1;renderLayout();}));
-  $('leaf-prev').addEventListener('click',()=>{if(leaf>0){leaf--;zoom=1;renderLeaf();}});
-  $('leaf-next').addEventListener('click',()=>{if(leaf<sheets(set).length-1){leaf++;zoom=1;renderLeaf();}});
-  root.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{zoom=Math.min(3,Math.max(1,zoom+(b.dataset.zoom==='in'?.5:-.5)));renderLeaf();}));
-  paintRecap();render();
+  const sheets = type => [...assets.base, ...assets[type], assets.tamam];
+  const stepImages = ['prayer-qiyam.png', 'prayer-ruku.png', 'prayer-rise.png', 'prayer-sujud.png', 'prayer-sujud.png', 'prayer-rise-from-sujud.png', 'prayer-sit.png'];
+  const copy = {
+    tt: {
+      kicker: 'Электрон кулланма', coverTitle: 'Намаз уку<br>җиңел', coverSubtitle: 'Намаз читать легко',
+      days: ['Беренче көн', 'Икенче көн', 'Өченче көн'], intro: 'Фарз намазларны өйрәнәбез',
+      recapTitle: 'Беренче көнне өйрәнгәннәрне искә төшерәбез',
+      recap: 'Ике рәкәгатьле намазның битләрен намазлык тирәсендә ничек урнаштырганыбызны карыйбыз.',
+      revisit: 'Беренче көннең битләрен ачабыз',
+      rakaatTitle: 'Бер рәкәгать нәрсә ул?', rakaatIntro: 'Рәкәгать «Фатиха» сүрәсен укудан башлана.',
+      steps: ['«Фатиха» сүрәсен укыйбыз', 'Рөкүгъ кылабыз', 'Рөкүгътан тураябыз', 'Беренче сәҗдәне кылабыз', 'Икенче сәҗдәне кылабыз', 'Киләсе рәкәгать булса, торабыз', 'Утыру вакыты җитсә, утырабыз'], choice: 'яки',
+      sitNotes: ['✓ Ике рәкәгатьле намазда икенче рәкәгатьтән соң — соңгы утыру.', '✓ Өч яки дүрт рәкәгатьле намазда икенче рәкәгатьтән соң — беренче утыру.', '✓ Барлык рәкәгатьләр тәмамлангач — соңгы утыру.'],
+      fardTitle: 'Биш вакыт фарз намаз', fardIntro: 'Һәр намазның фарз рәкәгатьләре саны:',
+      heads: ['Намаз', 'Фарз-рәкәгатьләр саны'],
+      rows: [['Иртәнге', '2'], ['Өйлә', '4'], ['Икенде', '4'], ['Ахшам', '3'], ['Ястү', '4']],
+      timesTitle: 'Намаз вакытлары', timesIntro: 'Кояшның торышына карап, һәр намаз вакытының башын һәм ахырын күрәбез.',
+      timeRows: [
+        ['Иртәнге', 'Таң ату', 'Кояш чыга башлау', 'dawn'],
+        ['Өйлә', 'Кояш зәвәлдән авышу', 'Икенде вакыты керү', 'noon'],
+        ['Икенде', 'Күләгә ике озынлыкка җитү', 'Кояш баю', 'asr'],
+        ['Ахшам', 'Кояш баю', 'Ястү вакыты керү', 'sunset'],
+        ['Ястү', 'Шәфәкъ кызыллыгы бетү', 'Таң ату', 'night']
+      ],
+      shadowTitle: 'Икенде башлануы: зәвәл күләгәсе + әйбернең ике озынлыгы.',
+      shadowLegend: 'Сары — зәвәл күләгәсе; зәңгәрсу ике өлеш — әйбер озынлыгы икешәр тапкыр.',
+      forbiddenTitle: 'Намаз уку тыелган 3 вакыт',
+      forbidden: [['Кояш чыкканда', 'dawn'], ['Зәвәл вакытында', 'noon'], ['Кояш баеганда', 'sunset']],
+      undesiredTitle: 'Намаз уку мәкруһ булган 2 вакыт',
+      undesired: [['Иртәнге намаздан соң, кояш күтәрелгәнче', 'dawn'], ['Икенде намазыннан соң, кояш баеп беткәнче', 'sunset']],
+      calendar: 'Төгәл вакытны үз шәһәребезнең намаз календареннән карыйбыз. Аны, мәсәлән, мәчеттән алырга була.',
+      layoutIntro: {
+        three: 'Ике рәкәгатьле намаз нигезендә өч рәкәгатьле намазны өйрәнәбез. Тагын ике бит өстибез.',
+        four: 'Хәзер дүрт рәкәгатьле намазны өйрәнәбез. Ике рәкәгатьле намазга тагын дүрт бит өстибез.'
+      },
+      layoutTitle: { three: 'Өч рәкәгатьле намазны укырга өйрәнәбез', four: 'Дүрт рәкәгатьле намазны укырга өйрәнәбез' },
+      layoutName: { three: '8 бит + «Тәмам»', four: '10 бит + «Тәмам»' },
+      layoutDescription: { three: '1–4 нче битләр өстә, 5–6 нчы битләр сулда, 7–8 нче битләр һәм «Тәмам» уңда.', four: '1–4 нче битләр өстә, 5–7 нче битләр сулда, 8–10 нчы битләр һәм «Тәмам» уңда.' },
+      layoutCaption: 'Битне сайлыйбыз — түбәндә зурайтып укыйбыз.', readerTitle: 'Битләрне тәртип белән укыйбыз',
+      readerNote: '«+» белән зурайтабыз; битне бармак белән күчереп укыйбыз.',
+      prev: 'Алдагы бит', next: 'Киләсе бит', leaf: 'Бит', tamam: 'Тәмам'
+    },
+    ru: {
+      kicker: 'Электронное пособие', coverTitle: 'Намаз читать<br>легко', coverSubtitle: 'Намаз уку җиңел',
+      days: ['Первый день', 'Второй день', 'Третий день'], intro: 'Изучаем обязательные намазы',
+      recapTitle: 'Вспоминаем первый день',
+      recap: 'Посмотрим, как мы располагали листы двухракаатного намаза вокруг коврика.',
+      revisit: 'Открываем листы первого дня',
+      rakaatTitle: 'Что такое один ракаат?', rakaatIntro: 'Ракаат начинается с чтения «Фатихи».',
+      steps: ['Читаем суру «Фатиха»', 'Совершаем поясной поклон', 'Выпрямляемся', 'Совершаем первый земной поклон', 'Совершаем второй земной поклон', 'Если впереди следующий ракаат — поднимаемся', 'Если пришло время сидения — садимся'], choice: 'или',
+      sitNotes: ['✓ В двухракаатном намазе после второго ракаата — заключительное сидение.', '✓ В трёх- и четырёхракаатном намазе после второго ракаата — первое сидение.', '✓ После всех ракаатов намаза — заключительное сидение.'],
+      fardTitle: 'Пять ежедневных фарз-намазов', fardIntro: 'Число фарз-ракаатов каждого намаза:',
+      heads: ['Намаз', 'Количество фарз-ракаатов'],
+      rows: [['Утренний', '2'], ['Полуденный', '4'], ['Послеполуденный', '4'], ['Вечерний', '3'], ['Ночной', '4']],
+      timesTitle: 'Время намазов', timesIntro: 'По положению солнца видим, когда начинается и заканчивается время каждого намаза.',
+      timeRows: [
+        ['Утренний', 'Истинный рассвет', 'Восход солнца', 'dawn'],
+        ['Полуденный', 'Солнце прошло зенит', 'Начало послеполуденного', 'noon'],
+        ['Послеполуденный', 'Тень достигла двух длин предмета', 'Закат солнца', 'asr'],
+        ['Вечерний', 'Закат солнца', 'Начало ночного', 'sunset'],
+        ['Ночной', 'Исчезла красная заря', 'Истинный рассвет', 'night']
+      ],
+      shadowTitle: 'Начало послеполуденного: полуденная тень + две длины предмета.',
+      shadowLegend: 'Золотая часть — полуденная тень; две бирюзовые части — две длины предмета.',
+      forbiddenTitle: '3 времени, когда намаз читать нельзя',
+      forbidden: [['Во время восхода солнца', 'dawn'], ['Когда солнце в зените', 'noon'], ['Во время заката солнца', 'sunset']],
+      undesiredTitle: '2 нежелательных времени',
+      undesired: [['После утреннего намаза, пока солнце не поднялось', 'dawn'], ['После послеполуденного намаза до заката', 'sunset']],
+      calendar: 'Точное время намаза для своего города узнаём по календарю намазов. Его можно получить, например, в мечети.',
+      layoutIntro: {
+        three: 'На основе двухракаатного намаза учимся читать трёхракаатный. Добавляем ещё два листа.',
+        four: 'Теперь учимся читать четырёхракаатный намаз. К двум ракаатам добавляем ещё четыре листа.'
+      },
+      layoutTitle: { three: 'Учимся читать трёхракаатный намаз', four: 'Учимся читать четырёхракаатный намаз' },
+      layoutName: { three: '8 листов + «Тамам»', four: '10 листов + «Тамам»' },
+      layoutDescription: { three: 'Листы 1–4 сверху, 5–6 слева, 7–8 и «Тамам» справа.', four: 'Листы 1–4 сверху, 5–7 слева, 8–10 и «Тамам» справа.' },
+      layoutCaption: 'Выбираем лист — он откроется крупно ниже.', readerTitle: 'Читаем листы по порядку',
+      readerNote: 'Увеличиваем кнопкой «+» и перемещаем лист пальцем.',
+      prev: 'Предыдущий лист', next: 'Следующий лист', leaf: 'Лист', tamam: 'Тамам'
+    }
+  };
+
+  function miniLeaf(src) { return `<span class="layout-leaf"><img src="${src}" alt="" loading="lazy"></span>`; }
+  function paintRecap() {
+    const files = [...assets.base, assets.tamam];
+    $('recap-top').innerHTML = files.slice(0, 4).map(miniLeaf).join('');
+    $('recap-left').innerHTML = miniLeaf(files[4]);
+    $('recap-right').innerHTML = files.slice(5).map(miniLeaf).join('');
+  }
+  function sky(kind) { return `<span class="sky ${kind}" aria-hidden="true"></span>`; }
+  function timeCard(name, start, end, kind) {
+    return `<article class="time-card">${sky(kind)}<div><strong>${safe(name)}</strong><p>${safe(start)} <span class="time-arrow">→</span> ${safe(end)}</p></div></article>`;
+  }
+  function warningCard(name, kind) {
+    return `<article class="time-card">${sky(kind)}<div><strong>${safe(name)}</strong></div></article>`;
+  }
+  function paintShadow(t) {
+    $('shadow-diagram').innerHTML = `<svg viewBox="0 0 370 170" role="img" aria-label="${safe(t.shadowTitle)}">
+      <circle cx="45" cy="30" r="19" fill="#f8c256"/><path d="M15 130H355" stroke="#846c53" stroke-width="4"/>
+      <rect x="118" y="40" width="12" height="90" rx="3" fill="#0d5963"/>
+      <path d="M130 126H155" stroke="#e9b653" stroke-width="12" stroke-linecap="round"/>
+      <path d="M155 126H245" stroke="#31aeb0" stroke-width="12"/><path d="M245 126H335" stroke="#167786" stroke-width="12" stroke-linecap="round"/>
+      <path d="M105 40H139M105 130H139" stroke="#0d5963" stroke-width="2"/><text x="86" y="89" font-size="23" font-weight="800" fill="#0d5963">1</text>
+      <text x="187" y="114" font-size="22" font-weight="800" fill="#075b66">1</text><text x="276" y="114" font-size="22" font-weight="800" fill="#075b66">1</text>
+    </svg><figcaption>${safe(t.shadowTitle)}<br><small>${safe(t.shadowLegend)}</small></figcaption>`;
+  }
+  function layoutLeaf(type, index, files) {
+    const label = index === files.length - 1 ? copy[language].tamam : String(index + 1);
+    return `<button type="button" class="layout-leaf" data-layout-leaf="${index}" aria-label="${safe(copy[language].leaf)} ${safe(label)}"><img src="${files[index]}" alt="" loading="lazy"><span class="leaf-index ${index === files.length - 1 ? 'tamam-index' : ''}">${safe(label)}</span></button>`;
+  }
+  function layoutSection(type) {
+    const t = copy[language], files = sheets(type), left = type === 'three' ? [4, 5] : [4, 5, 6];
+    const right = type === 'three' ? [6, 7, 8] : [7, 8, 9, 10];
+    return `<section class="day2-section" data-layout-set="${type}">
+      <h3>${safe(t.layoutTitle[type])}</h3><p class="day2-highlight">${safe(t.layoutIntro[type])}</p>
+      <div class="prayer-layout day2-layout"><h4>${safe(t.layoutName[type])}</h4><p>${safe(t.layoutDescription[type])}</p>
+      <div class="layout-board"><div class="layout-top">${[0,1,2,3].map(i => layoutLeaf(type, i, files)).join('')}</div>
+      <div class="layout-lower"><div class="layout-side">${left.map(i => layoutLeaf(type, i, files)).join('')}</div>
+      <img class="layout-rug" src="prayer-rug-web-tight.jpg" alt=""><div class="layout-side">${right.map(i => layoutLeaf(type, i, files)).join('')}</div></div></div>
+      <p class="layout-caption">${safe(t.layoutCaption)}</p></div>
+      <div class="prayer-reader day2-reader"><h4>${safe(t.readerTitle)}</h4>
+      <div class="leaf-tabs">${files.map((_,i) => `<button type="button" data-leaf-tab="${i}">${i === files.length-1 ? safe(t.tamam) : i+1}</button>`).join('')}</div>
+      <div class="reader-top"><strong data-reader-title></strong><div class="reader-zoom"><button type="button" data-zoom="out" aria-label="Уменьшить">−</button><output data-zoom-value>100%</output><button type="button" data-zoom="in" aria-label="Увеличить">+</button></div></div>
+      <div class="reader-frame"><img data-reader-image alt=""></div><p class="reader-caption">${safe(t.readerNote)}</p>
+      <div class="reader-nav"><button type="button" data-prev>‹ ${safe(t.prev)}</button><button type="button" data-next>${safe(t.next)} ›</button></div></div>
+    </section>`;
+  }
+  function paintReader(type) {
+    const panel = root.querySelector(`[data-layout-set="${type}"]`), s = state[type], files = sheets(type), t = copy[language];
+    const last = s.leaf === files.length - 1, title = last ? t.tamam : `${t.leaf} ${s.leaf + 1}`;
+    panel.querySelector('[data-reader-title]').textContent = title;
+    const image = panel.querySelector('[data-reader-image]');
+    image.src = files[s.leaf]; image.alt = title; image.style.width = `${s.zoom * 100}%`;
+    panel.querySelector('[data-zoom-value]').textContent = `${Math.round(s.zoom * 100)}%`;
+    panel.querySelector('[data-prev]').disabled = s.leaf === 0;
+    panel.querySelector('[data-next]').disabled = last;
+    panel.querySelectorAll('[data-layout-leaf]').forEach(button => button.setAttribute('aria-current', String(Number(button.dataset.layoutLeaf) === s.leaf)));
+    panel.querySelectorAll('[data-leaf-tab]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.leafTab) === s.leaf)));
+  }
+  function render() {
+    const t = copy[language];
+    root.lang = language; document.documentElement.lang = language;
+    document.title = `${t.days[1]} · ${language === 'tt' ? 'Намаз уку җиңел' : 'Намаз читать легко'}`;
+    root.querySelectorAll('[data-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === language)));
+    $('kicker').textContent = t.kicker; $('cover-title').innerHTML = t.coverTitle; $('cover-subtitle').textContent = t.coverSubtitle;
+    $('day1-link').textContent = t.days[0]; $('day1-link').href = `index.html?lang=${language}`;
+    $('day2-label').textContent = t.days[1]; $('day3-label').textContent = t.days[2];
+    $('day-heading').textContent = t.days[1]; $('day-intro').textContent = t.intro;
+    $('recap-heading').textContent = t.recapTitle; $('recap-copy').textContent = t.recap;
+    $('day1-prayer-link').textContent = t.revisit; $('day1-prayer-link').href = `index.html?part=prayer&lang=${language}#day1-start`;
+    $('rakaat-heading').textContent = t.rakaatTitle; $('rakaat-intro').textContent = t.rakaatIntro;
+    $('rakaat-steps').innerHTML = t.steps.map((step, i) => `${i === 6 ? `<p class="rakaat-choice">${safe(t.choice)}</p>` : ''}<article class="rakaat-step"><img src="${stepImages[i]}" alt="" loading="lazy"><div><b><span>${i+1}</span>${safe(step)}</b>${i === 6 ? `<div class="rakaat-note">${t.sitNotes.map(note => `<p>${safe(note)}</p>`).join('')}</div>` : ''}</div></article>`).join('');
+    $('fard-heading').textContent = t.fardTitle; $('fard-intro').textContent = t.fardIntro;
+    $('fard-head').innerHTML = `<tr>${t.heads.map(head => `<th>${safe(head)}</th>`).join('')}</tr>`;
+    $('fard-body').innerHTML = t.rows.map(row => `<tr><td><strong>${safe(row[0])}</strong></td><td class="count">${safe(row[1])}</td></tr>`).join('');
+    $('times-heading').textContent = t.timesTitle; $('times-intro').textContent = t.timesIntro;
+    $('time-cards').innerHTML = t.timeRows.map(row => timeCard(...row)).join('');
+    paintShadow(t);
+    $('forbidden-heading').textContent = t.forbiddenTitle;
+    $('forbidden-cards').innerHTML = t.forbidden.map(row => warningCard(...row)).join('');
+    $('undesired-heading').textContent = t.undesiredTitle;
+    $('undesired-cards').innerHTML = t.undesired.map(row => warningCard(...row)).join('');
+    $('time-calendar').textContent = t.calendar;
+    $('extended-layouts').innerHTML = layoutSection('three') + layoutSection('four');
+    paintReader('three'); paintReader('four');
+  }
+  root.addEventListener('click', event => {
+    const langButton = event.target.closest('[data-lang]');
+    if (langButton) {
+      language = langButton.dataset.lang;
+      const url = new URL(location.href); url.searchParams.set('lang', language); history.replaceState(null, '', url);
+      render(); return;
+    }
+    const panel = event.target.closest('[data-layout-set]');
+    if (!panel) return;
+    const type = panel.dataset.layoutSet, s = state[type], files = sheets(type);
+    const leafButton = event.target.closest('[data-layout-leaf],[data-leaf-tab]');
+    if (leafButton) {
+      s.leaf = Number(leafButton.dataset.layoutLeaf ?? leafButton.dataset.leafTab); s.zoom = 1;
+      paintReader(type); panel.querySelector('.prayer-reader').scrollIntoView({ block: 'start' }); return;
+    }
+    if (event.target.closest('[data-prev]') && s.leaf > 0) { s.leaf--; s.zoom = 1; paintReader(type); return; }
+    if (event.target.closest('[data-next]') && s.leaf < files.length-1) { s.leaf++; s.zoom = 1; paintReader(type); return; }
+    const zoomButton = event.target.closest('[data-zoom]');
+    if (zoomButton) { s.zoom = Math.max(1, Math.min(3, s.zoom + (zoomButton.dataset.zoom === 'in' ? .5 : -.5))); paintReader(type); }
+  });
+  paintRecap(); render();
 })();
 </script>
 </body>
