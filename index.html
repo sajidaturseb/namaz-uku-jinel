@@ -37,6 +37,23 @@
   .guide-days strong { background:#fff; color:#075e65; }
   .guide-body { padding:clamp(18px,4vw,38px); background:radial-gradient(circle at 95% 7%,#b8ede5,transparent 32%),var(--pale); font-size:18px; font-weight:600; }
   .guide-heading { margin:0 0 6px; font:700 clamp(34px,5vw,46px)/1.1 Georgia,serif; }
+  .intro-disclosure { margin:14px 0 20px; }
+  .intro-disclosure summary { display:inline-flex; align-items:center; gap:11px; min-height:44px; padding:9px 16px; border:2px solid #bb934c; border-radius:12px; background:#ffe8ad; color:#17464e; box-shadow:0 4px 0 #ad86506b; cursor:pointer; font-size:17px; font-weight:850; list-style:none; }
+  .intro-disclosure summary::-webkit-details-marker { display:none; }
+  .intro-disclosure summary::before { content:'✦'; color:#a13755; }
+  .intro-disclosure summary::after { content:'⌄'; font-size:23px; line-height:1; transition:transform .15s ease; }
+  .intro-disclosure[open] summary::after { transform:rotate(180deg); }
+  .intro-content { margin-top:15px; padding:clamp(16px,3vw,24px); border:2px solid #83c2b6; border-radius:20px; background:#fffefa; box-shadow:0 5px 0 #5ca39b66; }
+  .intro-content h3 { margin:0 0 16px; font:700 clamp(25px,4vw,32px)/1.15 Georgia,serif; }
+  .intro-facts { display:grid; gap:11px; }
+  .intro-facts article { padding:13px 16px; border-left:6px solid #0a8b87; border-radius:12px; background:#eaf8f3; }
+  .intro-facts article:nth-child(2) { border-color:#dbad54; background:#fff3d7; }
+  .intro-facts article:nth-child(3) { border-color:#b54861; background:#fff0ec; }
+  .intro-facts strong { display:block; margin-bottom:4px; color:#0a6670; font-size:15px; }
+  .intro-facts p { margin:0; font-size:19px; font-weight:800; line-height:1.35; }
+  .intro-verse { margin:17px 0 0; padding:14px 16px; border-left:6px solid #b54861; border-radius:12px; background:#fff8e8; }
+  .intro-verse blockquote { margin:0 0 8px; font-size:18px; line-height:1.42; font-weight:750; }
+  .intro-verse cite { color:#8e3850; font-size:14px; font-style:normal; font-weight:850; }
   .guide-intro { margin:0 0 23px; line-height:1.4; max-width:690px; font-size:21px; font-weight:700; }
   .purpose-card { margin:0 0 24px; padding:19px 20px; border:2px solid #dbb66b; border-left:8px solid #bd4960; border-radius:16px; background:linear-gradient(135deg,#fff9e9,#ffffff); box-shadow:0 5px 0 #b99b6390; }
   .purpose-card p { margin:0; font-size:20px; font-weight:800; line-height:1.42; }
@@ -173,7 +190,8 @@
     </header>
     <main class="guide-body" id="day1-start">
       <h2 class="guide-heading" data-t="heading">Беренче көн</h2>
-      <div class="day-part-tabs" role="group" aria-label="Части первого дня"><a href="?part=purification&amp;lang=tt&amp;v=08f93637aa11#day1-start" data-part="purification"><b>1</b><span>Пакьләнү</span><i class="part-arrow" aria-hidden="true">›</i></a><a href="?part=prayer&amp;lang=tt&amp;v=08f93637aa11#day1-start" data-part="prayer" aria-current="page"><b>2</b><span>Ике рәкәгатьле намазга күчәбез</span><i class="part-arrow" aria-hidden="true">›</i></a></div>
+      <details class="intro-disclosure"><summary data-intro-t="button">Кереш</summary><div class="intro-content"><h3 data-intro-t="heading">Намазның әһәмияте</h3><div class="intro-facts"><article><strong data-intro-t="pillarLabel"></strong><p data-intro-t="pillarText"></p></article><article><strong data-intro-t="meaningLabel"></strong><p data-intro-t="meaningText"></p></article><article><strong data-intro-t="dutyLabel"></strong><p data-intro-t="dutyText"></p></article></div><div class="intro-verse"><blockquote data-intro-t="verse"></blockquote><cite data-intro-t="verseSource"></cite></div></div></details>
+      <div class="day-part-tabs" role="group" aria-label="Части первого дня"><a href="?part=purification&amp;lang=tt&amp;v=ec86a3350067#day1-start" data-part="purification"><b>1</b><span>Пакьләнү</span><i class="part-arrow" aria-hidden="true">›</i></a><a href="?part=prayer&amp;lang=tt&amp;v=ec86a3350067#day1-start" data-part="prayer" aria-current="page"><b>2</b><span>Ике рәкәгатьле намазга күчәбез</span><i class="part-arrow" aria-hidden="true">›</i></a></div>
       <div data-part-panel="purification" hidden>
       <p class="guide-intro" data-t="intro">Беренче өлеш · Намаз өчен пакьләнү</p>
       <div class="purpose-card"><p data-t="purposeWhy">«Тәһарәтсез кешенең намазын Аллаһ кабул итми, ул тәһарәт алганга кадәр».</p><small class="quote-source" data-t="quoteSource">Бохари, Мөслим</small><p data-t="purposeWays">Пакьләнүнең төрләре: тәһарәт алу (вуду), госел (коену), тәяммүм (туфрак белән мәсех кылу).</p></div>
@@ -181,7 +199,7 @@
       <h3 class="section-title" data-t="section">Пакьләнү</h3>
       <div class="kind-tabs" role="group" aria-label="Виды очищения / Пакьләнү төрләре"><button type="button" data-kind="wudu" aria-pressed="true">Тәһарәт</button><button type="button" data-kind="ghusl" aria-pressed="false">Госел</button><button type="button" data-kind="tayammum" aria-pressed="false">Тәяммүм</button></div>
       <div id="guide-detail" aria-live="polite"></div>
-      <a href="?part=prayer&amp;lang=tt&amp;v=08f93637aa11#day1-start" class="part-next" data-open-prayer>2 · Ике рәкәгатьле намаз ›</a>
+      <a href="?part=prayer&amp;lang=tt&amp;v=ec86a3350067#day1-start" class="part-next" data-open-prayer>2 · Ике рәкәгатьле намаз ›</a>
       </div>
       <div data-part-panel="prayer">
         <p class="guide-intro" data-prayer-t="intro">Икенче өлеш · Ике рәкәгатьле намаз</p>
@@ -206,7 +224,7 @@
           <p class="reader-caption" data-prayer-t="readerCaption">Зурайту өчен «+» басыгыз. Уку өчен битне бармак белән күчерергә мөмкин.</p>
           <div class="reader-nav"><button type="button" data-leaf-prev>‹ <span data-prayer-t="prev">Алдагы бит</span></button><button type="button" data-leaf-next><span data-prayer-t="next">Киләсе бит</span> ›</button></div>
         </div>
-        <a href="?part=purification&amp;lang=tt&amp;v=08f93637aa11#day1-start" class="part-next" data-open-purification>← <span data-prayer-t="back">Беренче өлешкә — пакьләнүгә</span></a>
+        <a href="?part=purification&amp;lang=tt&amp;v=ec86a3350067#day1-start" class="part-next" data-open-purification>← <span data-prayer-t="back">Беренче өлешкә — пакьләнүгә</span></a>
       </div>
     </main>
   </div>
@@ -218,6 +236,10 @@
   const ui = {
     ru: { kicker:'Электронное пособие', title:'Намаз читать<br>легко', subtitle:'Намаз уку җиңел', day1:'Первый день', day2:'Второй день', day3:'Третий день', heading:'Первый день', intro:'Первая часть · Очищение для намаза', purposeWhy:'«Аллах не принимает молитву осквернившегося, пока он не совершит омовение».', quoteSource:'Бухари, Муслим', purposeWays:'Виды очищения: малое омовение (вуду), полное омовение (гусль), таяммум (очищение землёй).', part:'1', section:'Очищение', kinds:['Малое омовение','Гусль','Таяммум'], when:'Когда нужно', breaks:'Что нарушает', not:'Что не нарушает', order:'Порядок', titleKind:['Малое омовение (вуду)','Полное омовение (гусль)','Таяммум'] },
     tt: { kicker:'Электрон кулланма', title:'Намаз уку<br>җиңел', subtitle:'Намаз читать легко', day1:'Беренче көн', day2:'Икенче көн', day3:'Өченче көн', heading:'Беренче көн', intro:'Беренче өлеш · Намаз өчен пакьләнү', purposeWhy:'«Тәһарәтсез кешенең намазын Аллаһ кабул итми, ул тәһарәт алганга кадәр».', quoteSource:'Бохари, Мөслим', purposeWays:'Пакьләнүнең төрләре: тәһарәт алу (вуду), госел (коену), тәяммүм (туфрак белән мәсех кылу).', part:'1', section:'Пакьләнү', kinds:['Тәһарәт','Госел','Тәяммум'], when:'Кайчан кирәк', breaks:'Нәрсә боза', not:'Нәрсә бозмый', order:'Тәртибе', titleKind:['Тәһарәт алу','Госел алу','Тәяммум'] }
+  };
+  const introUi = {
+    tt: { button:'Кереш', heading:'Намазның әһәмияте', pillarLabel:'Исламның 5 нигезе', pillarText:'Намаз уку.', meaningLabel:'«Саләт» сүзенең мәгънәсе', meaningText:'Дога, үтенеч, мактау.', dutyLabel:'Биш вакыт намаз', dutyText:'Биш вакыт намазны уку һәрбер мөселманга фарыз.', verse:'«Аларга Аллаһыга гына гыйбадәт кылырга һәм Аңа итагать итәргә, дәхи намаз укырга, зәкят бирергә генә кушылган иде. Дөреслектә, хаклыкта таза торганнарның хак дине әнә шулдыр».', verseSource:'Коръән, 98:5' },
+    ru: { button:'Вступление', heading:'Значение намаза', pillarLabel:'5 столпов Ислама', pillarText:'Совершение намаза.', meaningLabel:'Значение слова «салят»', meaningText:'Мольба, просьба, восхваление.', dutyLabel:'Пятикратный намаз', dutyText:'Совершение пятикратного намаза является фарзом — обязанностью каждого мусульманина.', verse:'«А ведь им было велено лишь поклоняться Аллаху, служа ему искренне, как единобожники, совершать намаз и выплачивать закят. Это — правая вера».', verseSource:'Коран, 98:5' }
   };
   ui.ru.openNow='Сейчас открыто';
   ui.ru.go='Перейти';
@@ -340,7 +362,7 @@
   };
   const saved=window.openai?.widgetState?.privateContent;
   const params=new URLSearchParams(window.location.search);
-  const pageVersion='08f93637aa11';
+  const pageVersion='ec86a3350067';
   const requestedPart=params.get('part');
   let language=params.get('lang')==='ru'?'ru':saved?.language==='ru'?'ru':'tt', kind=['wudu','ghusl','tayammum'].includes(saved?.kind)?saved.kind:'wudu';
   const defaultPart=['purification','prayer'].includes(requestedPart)?requestedPart:root.dataset.defaultPart;
@@ -395,6 +417,7 @@
     const words=ui[language], info=book[language][kind];
     root.lang=language;
     root.querySelectorAll('[data-t]').forEach(node => node.innerHTML=words[node.dataset.t]);
+    root.querySelectorAll('[data-intro-t]').forEach(node => node.textContent=introUi[language][node.dataset.introT]);
     root.querySelector('[data-day2-link]').href=`day2.html?lang=${language}&v=${pageVersion}`;
     root.querySelector('[data-day3-link]').href=`day3.html?lang=${language}&v=${pageVersion}`;
     root.querySelectorAll('[data-lang]').forEach(node => node.setAttribute('aria-pressed',String(node.dataset.lang===language)));

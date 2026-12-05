@@ -27,6 +27,23 @@
   .guide-days strong { background:#fff; color:#075e65; }
   .guide-body { padding:clamp(18px,4vw,38px); background:radial-gradient(circle at 95% 7%,#b8ede5,transparent 32%),var(--pale); font-size:18px; font-weight:600; }
   .guide-heading { margin:0 0 6px; font:700 clamp(34px,5vw,46px)/1.1 Georgia,serif; }
+  .intro-disclosure { margin:14px 0 20px; }
+  .intro-disclosure summary { display:inline-flex; align-items:center; gap:11px; min-height:44px; padding:9px 16px; border:2px solid #bb934c; border-radius:12px; background:#ffe8ad; color:#17464e; box-shadow:0 4px 0 #ad86506b; cursor:pointer; font-size:17px; font-weight:850; list-style:none; }
+  .intro-disclosure summary::-webkit-details-marker { display:none; }
+  .intro-disclosure summary::before { content:'✦'; color:#a13755; }
+  .intro-disclosure summary::after { content:'⌄'; font-size:23px; line-height:1; transition:transform .15s ease; }
+  .intro-disclosure[open] summary::after { transform:rotate(180deg); }
+  .intro-content { margin-top:15px; padding:clamp(16px,3vw,24px); border:2px solid #83c2b6; border-radius:20px; background:#fffefa; box-shadow:0 5px 0 #5ca39b66; }
+  .intro-content h3 { margin:0 0 16px; font:700 clamp(25px,4vw,32px)/1.15 Georgia,serif; }
+  .intro-facts { display:grid; gap:11px; }
+  .intro-facts article { padding:13px 16px; border-left:6px solid #0a8b87; border-radius:12px; background:#eaf8f3; }
+  .intro-facts article:nth-child(2) { border-color:#dbad54; background:#fff3d7; }
+  .intro-facts article:nth-child(3) { border-color:#b54861; background:#fff0ec; }
+  .intro-facts strong { display:block; margin-bottom:4px; color:#0a6670; font-size:15px; }
+  .intro-facts p { margin:0; font-size:19px; font-weight:800; line-height:1.35; }
+  .intro-verse { margin:17px 0 0; padding:14px 16px; border-left:6px solid #b54861; border-radius:12px; background:#fff8e8; }
+  .intro-verse blockquote { margin:0 0 8px; font-size:18px; line-height:1.42; font-weight:750; }
+  .intro-verse cite { color:#8e3850; font-size:14px; font-style:normal; font-weight:850; }
   .guide-intro { margin:0 0 23px; line-height:1.4; max-width:690px; font-size:21px; font-weight:700; }
   .purpose-card { margin:0 0 24px; padding:19px 20px; border:2px solid #dbb66b; border-left:8px solid #bd4960; border-radius:16px; background:linear-gradient(135deg,#fff9e9,#ffffff); box-shadow:0 5px 0 #b99b6390; }
   .purpose-card p { margin:0; font-size:20px; font-weight:800; line-height:1.42; }
@@ -186,7 +203,7 @@
     .hadith-card blockquote{margin:0;font-size:clamp(19px,2.7vw,24px);line-height:1.4;font-weight:800}
     .hadith-card cite{display:block;margin-top:11px;color:#e8fff7;font-size:15px;font-style:normal;font-weight:750}
     .difference-intro{padding:13px 16px;border-left:7px solid #b43e59;border-radius:0 14px 14px 0;background:#fff2d8;font-weight:800}
-    .niyyah-pair{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:19px 0}
+    .niyyah-pair{display:grid;grid-template-columns:minmax(0,480px);justify-content:center;gap:13px;margin:19px 0}
     .niyyah-card{padding:18px;border:2px solid #86c3b9;border-radius:16px;background:#eef9f5}
     .niyyah-card.sunnah{border-color:#daa76c;background:#fff5e7}
     .niyyah-card span{display:block;margin-bottom:9px;color:#0a6971;font-size:16px;font-weight:900}
@@ -338,7 +355,7 @@
       </section>
       <section class="day3-section" id="two-sunnah">
         <h3 id="two-heading"></h3><p class="difference-intro" id="two-intro"></p>
-        <div class="niyyah-pair"><article class="niyyah-card"><span id="two-fard-label"></span><div class="niyyah-words"><strong id="two-fard-niyyah-label"></strong><p id="two-fard-niyyah"></p></div><img src="prayer-start-fajr.png" alt=""></article><article class="niyyah-card sunnah"><span id="two-sunnah-label"></span><div class="niyyah-words"><strong id="two-sunnah-niyyah-label"></strong><p id="two-sunnah-niyyah"></p></div><img src="prayer-start-fajr.png" alt=""></article></div>
+        <div class="niyyah-pair"><article class="niyyah-card sunnah"><span id="two-sunnah-label"></span><div class="niyyah-words"><strong id="two-sunnah-niyyah-label"></strong><p id="two-sunnah-niyyah"></p></div><img src="prayer-start-fajr.png" alt=""></article></div>
         <p class="same-note" id="two-same"></p><div id="two-practice"></div>
       </section>
       <section class="day3-section" id="four-sunnah">
@@ -383,9 +400,8 @@
       rows: [['Иртәнге', 2, 2, 0], ['Өйлә', 4, 4, 2], ['Икенде', 0, 4, 0], ['Ахшам', 0, 3, 2], ['Ястү', 0, 4, 2]],
       total: 'Көн саен укыла торган сөннәт рәкәгатьләре',
       twoTitle: 'Ике рәкәгатьле сөннәт намазы',
-      twoIntro: 'Таныш ике рәкәгатьле намазны искә төшерәбез. Башта ниятне чагыштырабыз.',
-      twoFardLabel: 'Иртәнге фарз', twoFardNiyyah: '«Иртәнге намазының фарзын укырга ният кылдым».',
-      twoSunnahLabel: 'Иртәнге сөннәт', twoSunnahNiyyah: '«Иртәнге намазының 2 рәкәгать сөннәтен укырга ният кылдым».',
+      twoIntro: 'Ике рәкәгатьле сөннәт намазында беренче рәкәгатьтә ниятне үзгәртәбез.',
+      twoSunnahLabel: '1 нче рәкәгать · Иртәнге сөннәт', twoSunnahNiyyah: '«Иртәнге намазының 2 рәкәгать сөннәтен укырга ният кылдым».',
       niyyahLabel: 'Ният', startImageAlt: 'Намаз башлар алдыннан басып торабыз',
       twoSame: 'Аннары ике рәкәгатьле намазның өйрәнгән тәртибе буенча дәвам итәбез.',
       fourTitle: 'Дүрт рәкәгатьле сөннәт намазы',
@@ -432,9 +448,8 @@
       rows: [['Утренний', 2, 2, 0], ['Полуденный', 4, 4, 2], ['Послеполуденный', 0, 4, 0], ['Вечерний', 0, 3, 2], ['Ночной', 0, 4, 2]],
       total: 'Ежедневных суннат ракаатов',
       twoTitle: 'Двухракаатный суннат намаз',
-      twoIntro: 'Вспоминаем знакомый двухракаатный намаз. Сначала сравним намерение.',
-      twoFardLabel: 'Утренний фарз', twoFardNiyyah: 'Намерение: совершить фарз утреннего намаза.',
-      twoSunnahLabel: 'Утренняя сунна', twoSunnahNiyyah: 'Намерение: совершить 2 ракаата сунны утреннего намаза.',
+      twoIntro: 'В первом ракаате двухракаатного суннат намаза меняем намерение.',
+      twoSunnahLabel: 'Первый ракаат · Утренняя сунна', twoSunnahNiyyah: 'Намерение: совершить 2 ракаата сунны утреннего намаза.',
       niyyahLabel: 'Намерение', startImageAlt: 'Стоим перед началом намаза',
       twoSame: 'Далее совершаем знакомые действия двухракаатного намаза.',
       fourTitle: 'Четырёхракаатный суннат намаз',
@@ -495,9 +510,8 @@
     $('sunnah-body').innerHTML = t.rows.map(row => `<tr><th scope="row">${safe(row[0])}</th>${row.slice(1).map((value, index) => `<td class="${['before','fard','after'][index]} ${value ? 'count' : 'empty'}">${value || '—'}</td>`).join('')}</tr>`).join('');
     $('sunnah-total-label').textContent = t.total;
     $('two-heading').textContent = t.twoTitle; $('two-intro').textContent = t.twoIntro;
-    $('two-fard-label').textContent = t.twoFardLabel; $('two-fard-niyyah').textContent = t.twoFardNiyyah;
     $('two-sunnah-label').textContent = t.twoSunnahLabel; $('two-sunnah-niyyah').textContent = t.twoSunnahNiyyah;
-    $('two-fard-niyyah-label').textContent = t.niyyahLabel; $('two-sunnah-niyyah-label').textContent = t.niyyahLabel;
+    $('two-sunnah-niyyah-label').textContent = t.niyyahLabel;
     root.querySelectorAll('.niyyah-card img').forEach(img => { img.alt = t.startImageAlt; });
     $('two-same').textContent = t.twoSame;
     $('four-heading').textContent = t.fourTitle; $('four-intro').textContent = t.fourIntro;
