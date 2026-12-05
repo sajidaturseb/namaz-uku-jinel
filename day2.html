@@ -237,7 +237,7 @@
     <header class="guide-cover">
       <div class="cover-top"><span class="guide-kicker" id="kicker"></span><div class="language-switch" role="group" aria-label="Язык / Тел"><button type="button" data-lang="tt">Татарча</button><button type="button" data-lang="ru">Русский</button></div></div>
       <div><h1 class="guide-title" id="cover-title"></h1><p class="guide-subtitle" id="cover-subtitle"></p></div>
-      <nav class="guide-days" aria-label="Дни / Көннәр"><a id="day1-link" href="index.html?lang=tt"></a><strong id="day2-label" aria-current="page"></strong><span id="day3-label"></span></nav>
+      <nav class="guide-days" aria-label="Дни / Көннәр"><a id="day1-link" href="index.html?lang=tt"></a><strong id="day2-label" aria-current="page"></strong><a id="day3-label" href="day3.html?lang=tt"></a></nav>
     </header>
     <main class="guide-body" id="lesson-start">
       <h2 class="guide-heading" id="day-heading"></h2>
@@ -425,7 +425,7 @@
     root.querySelectorAll('[data-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === language)));
     $('kicker').textContent = t.kicker; $('cover-title').innerHTML = t.coverTitle; $('cover-subtitle').textContent = t.coverSubtitle;
     $('day1-link').textContent = t.days[0]; $('day1-link').href = `index.html?lang=${language}`;
-    $('day2-label').textContent = t.days[1]; $('day3-label').textContent = t.days[2];
+    $('day2-label').textContent = t.days[1]; $('day3-label').textContent = t.days[2]; $('day3-label').href = `day3.html?lang=${language}`;
     $('day-heading').textContent = t.days[1]; $('day-intro').textContent = t.intro;
     $('recap-heading').textContent = t.recapTitle; $('recap-copy').textContent = t.recap;
     $('day1-prayer-link').textContent = t.revisit; $('day1-prayer-link').href = `index.html?part=prayer&lang=${language}#day1-start`;
