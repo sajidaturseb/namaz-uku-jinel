@@ -37,31 +37,25 @@
   .guide-days strong { background:#fff; color:#075e65; }
   .guide-body { padding:clamp(18px,4vw,38px); background:radial-gradient(circle at 95% 7%,#b8ede5,transparent 32%),var(--pale); font-size:18px; font-weight:600; }
   .guide-heading { margin:0 0 6px; font:700 clamp(34px,5vw,46px)/1.1 Georgia,serif; }
-  .intro-launch { width:100%; display:flex; align-items:center; gap:15px; min-height:64px; margin:14px 0 20px; padding:12px 19px; border:2px solid #b88d45; border-radius:16px; background:linear-gradient(105deg,#ffe5aa,#fff7df 68%,#e5f7ed); color:#17464e; box-shadow:0 5px 0 #ad86506b; text-align:left; font-size:21px; font-weight:850; }
+  .intro-launch { width:100%; display:flex; align-items:center; gap:15px; min-height:64px; margin:14px 0 20px; padding:12px 19px; border:2px solid #b88d45; border-radius:16px; background:linear-gradient(105deg,#ffe5aa,#fff7df 68%,#e5f7ed); color:#17464e; box-shadow:0 5px 0 #ad86506b; text-align:left; text-decoration:none; font-size:21px; font-weight:850; }
   .intro-launch::before { content:'✦'; color:#a13755; font-size:27px; }
   .intro-launch::after { content:'›'; margin-left:auto; font-size:32px; line-height:1; color:#087e82; }
   .intro-launch:hover,.intro-launch:focus-visible { background:linear-gradient(105deg,#ffdb8a,#fff1c9 68%,#d4f1e8); }
-  .intro-dialog { box-sizing:border-box; width:min(710px,calc(100% - 24px)); height:min(740px,calc(100dvh - 24px)); max-height:calc(100dvh - 24px); margin:auto; padding:0; border:2px solid #8ecac0; border-radius:24px; background:#fffefa; color:#103b45; box-shadow:0 28px 75px #07394480; font-family:system-ui,-apple-system,Segoe UI,sans-serif; }
-  .intro-dialog::backdrop { background:#062e37c9; backdrop-filter:blur(5px); }
-  .intro-shell { height:100%; min-height:0; display:flex; flex-direction:column; }
-  .intro-top { display:flex; justify-content:space-between; align-items:center; gap:15px; padding:16px clamp(18px,4vw,28px); background:linear-gradient(110deg,#075c67,#0fa4a0); color:white; }
-  .intro-top strong { font-size:15px; letter-spacing:.04em; }
-  .intro-close { display:grid; place-items:center; flex:0 0 40px; height:40px; padding:0; border:1px solid #ffffff8c; border-radius:50%; background:#ffffff21; color:#fff; font-size:25px; }
-  .intro-progress { height:7px; background:#d5eee8; }
-  .intro-progress span { display:block; height:100%; width:25%; background:#e5b858; transition:width .2s ease; }
-  .intro-stage { flex:1; min-height:0; position:relative; overflow:auto; padding:clamp(23px,5vw,39px); background:radial-gradient(circle at 90% 10%,#c7f0e8,transparent 36%),linear-gradient(160deg,#fffdf7,#f1fbf7); }
-  .intro-stage::after { content:'✦'; position:absolute; right:26px; top:8px; color:#d4b46c66; font-size:86px; pointer-events:none; }
-  .intro-eyebrow { position:relative; z-index:1; display:inline-flex; padding:6px 11px; border-radius:999px; background:#dff3ec; color:#086d70; font-size:14px; font-weight:850; }
-  .intro-stage h3 { position:relative; z-index:1; max-width:600px; margin:20px 0 18px; font:700 clamp(32px,6vw,47px)/1.11 Georgia,serif; color:#103b45; }
-  .intro-stage p { position:relative; z-index:1; margin:0 0 16px; font-size:clamp(19px,3vw,23px); line-height:1.44; font-weight:700; }
+  .intro-lesson { margin:22px 0 30px; }
+  .intro-lesson-heading { margin:0 0 22px; font:700 clamp(34px,5vw,46px)/1.1 Georgia,serif; }
+  .intro-stage { display:grid; gap:20px; }
+  .intro-section { position:relative; overflow:hidden; width:100%; padding:clamp(24px,4vw,42px); border-radius:22px; background:radial-gradient(circle at 93% 9%,#bdebe2,transparent 34%),#fffefa; box-shadow:0 5px 0 #80bdb47a; }
+  .intro-section:nth-child(2) { background:radial-gradient(circle at 92% 8%,#f9e0a0,transparent 34%),#fffbf1; }
+  .intro-section:nth-child(3) { background:radial-gradient(circle at 92% 8%,#c7e5ee,transparent 34%),#f6fcfd; }
+  .intro-section:nth-child(4) { background:radial-gradient(circle at 92% 8%,#f5d6d7,transparent 34%),#fff9f7; }
+  .intro-section::after { content:'✦'; position:absolute; right:22px; top:10px; color:#d4b46c66; font-size:74px; pointer-events:none; }
+  .intro-eyebrow { position:relative; z-index:1; display:inline-flex; padding:6px 12px; border-radius:999px; background:#dff3ec; color:#086d70; font-size:15px; font-weight:850; }
+  .intro-section h4 { position:relative; z-index:1; max-width:740px; margin:20px 0 18px; font:700 clamp(32px,5vw,47px)/1.11 Georgia,serif; color:#103b45; }
+  .intro-section p { position:relative; z-index:1; margin:0; font-size:clamp(20px,2.7vw,24px); line-height:1.45; font-weight:700; }
   .intro-quote { position:relative; z-index:1; margin:26px 0 0; padding:20px 22px; border-left:7px solid #b34558; border-radius:17px; background:#fff1d0; box-shadow:0 4px 0 #e1c48b; }
   .intro-quote blockquote { margin:0; font-size:clamp(20px,3.2vw,25px); line-height:1.42; font-weight:800; }
   .intro-quote cite { display:block; margin-top:13px; color:#8b3c4e; font-size:15px; font-style:normal; font-weight:850; }
-  .intro-bottom { display:flex; align-items:center; gap:12px; padding:15px clamp(18px,4vw,28px); border-top:1px solid #cde6de; background:#fffefa; }
-  .intro-count { margin-right:auto; color:#43666b; font-size:15px; font-weight:800; }
-  .intro-bottom button { min-height:46px; padding:9px 17px; border:2px solid #0b7379; border-radius:12px; background:#087e82; color:white; font-size:16px; font-weight:850; }
-  .intro-bottom button[data-intro-prev] { background:#fff; color:#0b6971; }
-  .intro-bottom button:disabled { display:none; }
+  .intro-finish { display:block; margin:26px 0 0; padding:17px 20px; border:2px solid #07565f; border-radius:16px; background:linear-gradient(110deg,#086b72,#11a6a1); color:white; box-shadow:0 5px 0 #07565f; text-align:center; text-decoration:none; font-size:20px; font-weight:850; }
   .guide-intro { margin:0 0 23px; line-height:1.4; max-width:690px; font-size:21px; font-weight:700; }
   .purpose-card { margin:0 0 24px; padding:19px 20px; border:2px solid #dbb66b; border-left:8px solid #bd4960; border-radius:16px; background:linear-gradient(135deg,#fff9e9,#ffffff); box-shadow:0 5px 0 #b99b6390; }
   .purpose-card p { margin:0; font-size:20px; font-weight:800; line-height:1.42; }
@@ -185,11 +179,11 @@
   .part-next { display:block; width:100%; margin-top:24px; background:#ad3c56; border-color:#8f2846; box-shadow:0 4px 0 #8f2846; }
   @media(max-width:620px) { .guide-cover { min-height:270px; } .rules,.steps,.need-list,.need-list.illustrated { grid-template-columns:1fr; } .guide-title { font-size:42px; } .language-switch button { padding:7px 9px; } .kind-tabs { grid-template-columns:1fr; } .need-list.illustrated li { flex-direction:row; text-align:left; align-items:center; } .need-list.illustrated img { width:98px; height:98px; flex:0 0 98px; } .need-list.illustrated .need-icon { top:6px; left:6px; width:30px; height:30px; font-size:16px; } .steps li:has(.step-picture) { display:grid; grid-template-columns:42px minmax(0,1fr); } .steps li .step-picture { grid-column:1/-1; grid-row:2; width:100%; height:170px; object-fit:contain; border:0; } }
   @media(max-width:620px) { .day-part-tabs a { font-size:15px; } .prayer-layout,.prayer-reader { padding:12px; } .layout-top { gap:2px; margin-bottom:1px; } .layout-lower { gap:1px; } .layout-side { gap:2px; } .layout-leaf { padding:1px; border-radius:5px; } .layout-leaf .leaf-index { top:3px; left:3px; min-width:19px; height:19px; font-size:11px; } .layout-caption { font-size:13px !important; } .reader-top strong { font-size:19px; } .reader-nav button { font-size:15px; } }
-  @media(max-width:370px) { .guide-body { padding:16px; } .need-list li,.rule-column li,.steps li { font-size:17px; } .steps .step-picture { width:80px; height:80px; flex-basis:80px; } .intro-stage { padding:21px; } .intro-bottom { gap:7px; } .intro-bottom button { padding:8px 12px; } }
+  @media(max-width:370px) { .guide-body { padding:16px; } .need-list li,.rule-column li,.steps li { font-size:17px; } .steps .step-picture { width:80px; height:80px; flex-basis:80px; } .intro-section { padding:21px; } }
 </style>
 </head>
 <body>
-<section id="namaz-purification-guide" class="namaz-guide" data-default-part="purification" aria-label="Электронное пособие">
+<section id="namaz-purification-guide" class="namaz-guide" data-default-part="intro" aria-label="Электронное пособие">
   <div class="guide-book">
     <header class="guide-cover">
       <div class="cover-top"><span class="guide-kicker" data-t="kicker">Электрон кулланма</span><div class="language-switch" role="group" aria-label="Язык / Тел"><button type="button" data-lang="tt" aria-pressed="true">Татарча</button><button type="button" data-lang="ru" aria-pressed="false">Русский</button></div></div>
@@ -198,9 +192,9 @@
     </header>
     <main class="guide-body" id="day1-start">
       <h2 class="guide-heading" data-t="heading">Беренче көн</h2>
-      <button type="button" class="intro-launch" data-intro-launch aria-haspopup="dialog">Кереш · Намазның әһәмияте</button>
-      <dialog class="intro-dialog" aria-labelledby="intro-slide-title"><div class="intro-shell"><div class="intro-top"><strong data-intro-series>Намазның әһәмияте</strong><button type="button" class="intro-close" data-intro-close aria-label="Ябу">×</button></div><div class="intro-progress"><span data-intro-progress></span></div><div class="intro-stage" data-intro-stage aria-live="polite"></div><div class="intro-bottom"><span class="intro-count" data-intro-count></span><button type="button" data-intro-prev></button><button type="button" data-intro-next></button></div></div></dialog>
-      <div class="day-part-tabs" role="group" aria-label="Части первого дня"><a href="?part=purification&amp;lang=tt&amp;v=18e30ecc8dfd#day1-start" data-part="purification"><b>1</b><span>Пакьләнү</span><i class="part-arrow" aria-hidden="true">›</i></a><a href="?part=prayer&amp;lang=tt&amp;v=18e30ecc8dfd#day1-start" data-part="prayer" aria-current="page"><b>2</b><span>Ике рәкәгатьле намазга күчәбез</span><i class="part-arrow" aria-hidden="true">›</i></a></div>
+      <a class="intro-launch" data-intro-launch data-part="intro" href="?part=intro&amp;lang=tt&amp;v=e8adcd4ec091#day1-start" aria-current="page"><span>Кереш · Намазның әһәмияте</span></a>
+      <div class="day-part-tabs" role="group" aria-label="Части первого дня"><a href="?part=purification&amp;lang=tt&amp;v=e8adcd4ec091#day1-start" data-part="purification"><b>1</b><span>Пакьләнү</span><i class="part-arrow" aria-hidden="true">›</i></a><a href="?part=prayer&amp;lang=tt&amp;v=e8adcd4ec091#day1-start" data-part="prayer" aria-current="page"><b>2</b><span>Ике рәкәгатьле намазга күчәбез</span><i class="part-arrow" aria-hidden="true">›</i></a></div>
+      <div class="intro-lesson" data-part-panel="intro"><h3 class="intro-lesson-heading" data-intro-series>Намазның әһәмияте</h3><div class="intro-stage" data-intro-stage></div><a class="intro-finish" data-intro-finish href="?part=purification&amp;lang=tt&amp;v=e8adcd4ec091#day1-start">Дәресләргә күчәбез ›</a></div>
       <div data-part-panel="purification" hidden>
       <p class="guide-intro" data-t="intro">Беренче өлеш · Намаз өчен пакьләнү</p>
       <div class="purpose-card"><p data-t="purposeWhy">«Тәһарәтсез кешенең намазын Аллаһ кабул итми, ул тәһарәт алганга кадәр».</p><small class="quote-source" data-t="quoteSource">Бохари, Мөслим</small><p data-t="purposeWays">Пакьләнүнең төрләре: тәһарәт алу (вуду), госел (коену), тәяммүм (туфрак белән мәсех кылу).</p></div>
@@ -208,7 +202,7 @@
       <h3 class="section-title" data-t="section">Пакьләнү</h3>
       <div class="kind-tabs" role="group" aria-label="Виды очищения / Пакьләнү төрләре"><button type="button" data-kind="wudu" aria-pressed="true">Тәһарәт</button><button type="button" data-kind="ghusl" aria-pressed="false">Госел</button><button type="button" data-kind="tayammum" aria-pressed="false">Тәяммүм</button></div>
       <div id="guide-detail" aria-live="polite"></div>
-      <a href="?part=prayer&amp;lang=tt&amp;v=18e30ecc8dfd#day1-start" class="part-next" data-open-prayer>2 · Ике рәкәгатьле намаз ›</a>
+      <a href="?part=prayer&amp;lang=tt&amp;v=e8adcd4ec091#day1-start" class="part-next" data-open-prayer>2 · Ике рәкәгатьле намаз ›</a>
       </div>
       <div data-part-panel="prayer">
         <p class="guide-intro" data-prayer-t="intro">Икенче өлеш · Ике рәкәгатьле намаз</p>
@@ -233,7 +227,7 @@
           <p class="reader-caption" data-prayer-t="readerCaption">Зурайту өчен «+» басыгыз. Уку өчен битне бармак белән күчерергә мөмкин.</p>
           <div class="reader-nav"><button type="button" data-leaf-prev>‹ <span data-prayer-t="prev">Алдагы бит</span></button><button type="button" data-leaf-next><span data-prayer-t="next">Киләсе бит</span> ›</button></div>
         </div>
-        <a href="?part=purification&amp;lang=tt&amp;v=18e30ecc8dfd#day1-start" class="part-next" data-open-purification>← <span data-prayer-t="back">Беренче өлешкә — пакьләнүгә</span></a>
+        <a href="?part=purification&amp;lang=tt&amp;v=e8adcd4ec091#day1-start" class="part-next" data-open-purification>← <span data-prayer-t="back">Беренче өлешкә — пакьләнүгә</span></a>
       </div>
     </main>
   </div>
@@ -387,30 +381,23 @@
   };
   const saved=window.openai?.widgetState?.privateContent;
   const params=new URLSearchParams(window.location.search);
-  const pageVersion='18e30ecc8dfd';
+  const pageVersion='e8adcd4ec091';
   const requestedPart=params.get('part');
   let language=params.get('lang')==='ru'?'ru':saved?.language==='ru'?'ru':'tt', kind=['wudu','ghusl','tayammum'].includes(saved?.kind)?saved.kind:'wudu';
-  const defaultPart=['purification','prayer'].includes(requestedPart)?requestedPart:root.dataset.defaultPart;
-  let part=['purification','prayer'].includes(requestedPart)?requestedPart:['purification','prayer'].includes(saved?.part)?saved.part:defaultPart;
+  const dayParts=['intro','purification','prayer'];
+  const defaultPart=root.dataset.defaultPart;
+  let part=dayParts.includes(requestedPart)?requestedPart:defaultPart;
   let leaf=Number.isInteger(saved?.leaf)&&saved.leaf>=0&&saved.leaf<=6?saved.leaf:0;
   let zoom=1;
   const save=()=>{ if(window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{language,kind,part,leaf},privateContent:{language,kind,part,leaf}}).catch(()=>{}); };
   const clean = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-  const introDialog=root.querySelector('.intro-dialog');
-  let introIndex=0;
   function drawIntro() {
-    const words=introUi[language], slide=words.slides[introIndex];
-    root.querySelector('[data-intro-launch]').textContent=words.button;
+    const words=introUi[language];
+    root.querySelector('[data-intro-launch] span').textContent=words.button;
     root.querySelector('[data-intro-series]').textContent=words.series;
-    root.querySelector('[data-intro-close]').setAttribute('aria-label',words.close);
-    root.querySelector('[data-intro-progress]').style.width=`${(introIndex+1)/words.slides.length*100}%`;
-    root.querySelector('[data-intro-stage]').innerHTML=`<span class="intro-eyebrow">${clean(slide.eyebrow)}</span><h3 id="intro-slide-title" tabindex="-1">${clean(slide.title)}</h3><p>${clean(slide.body)}</p><figure class="intro-quote"><blockquote>${clean(slide.quote)}</blockquote><cite>${clean(slide.source)}</cite></figure>`;
-    root.querySelector('[data-intro-count]').textContent=`${introIndex+1} / ${words.slides.length}`;
-    const prev=root.querySelector('[data-intro-prev]');
-    prev.textContent=words.prev;
-    prev.disabled=introIndex===0;
-    root.querySelector('[data-intro-next]').textContent=introIndex===words.slides.length-1?words.finish:words.next;
-    root.querySelector('[data-intro-stage]').scrollTop=0;
+    root.querySelector('[data-intro-stage]').innerHTML=words.slides.map((slide,index)=>`<section class="intro-section" aria-labelledby="intro-title-${index}"><span class="intro-eyebrow">${clean(slide.eyebrow)}</span><h4 id="intro-title-${index}">${clean(slide.title)}</h4><p>${clean(slide.body)}</p><figure class="intro-quote"><blockquote>${clean(slide.quote)}</blockquote><cite>${clean(slide.source)}</cite></figure></section>`).join('');
+    root.querySelector('[data-intro-finish]').textContent=words.finish;
+    root.querySelector('[data-intro-finish]').href=`?part=purification&lang=${language}&v=${pageVersion}#day1-start`;
   }
   const leafButton = i => `<button type="button" class="layout-leaf" data-open-leaf="${i}" aria-current="${leaf===i}" aria-label="${clean(prayerUi[language].leafTitles[i])}"><img src="${prayerArt.leaves[i]}" alt="" loading="lazy"><span class="leaf-index ${i===6?'tamam-index':''}">${i===6?clean(prayerUi[language].leafTitles[i]):i+1}</span></button>`;
   function renderLeaf() {
@@ -428,7 +415,7 @@
   }
   function drawPrayer() {
     const words=prayerUi[language];
-    root.querySelectorAll('[data-part]').forEach(link=>{const selected=link.dataset.part===part;if(selected) link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');link.href=`?part=${link.dataset.part}&lang=${language}&v=${pageVersion}#day1-start`;link.querySelector('span').textContent=link.dataset.part==='prayer'?words.part2:words.part1;});
+    root.querySelectorAll('[data-part]').forEach(link=>{const selected=link.dataset.part===part;if(selected) link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');link.href=`?part=${link.dataset.part}&lang=${language}&v=${pageVersion}#day1-start`;if(link.dataset.part!=='intro') link.querySelector('span').textContent=link.dataset.part==='prayer'?words.part2:words.part1;});
     root.querySelectorAll('[data-part-panel]').forEach(panel=>{panel.hidden=panel.dataset.partPanel!==part;});
     root.querySelectorAll('[data-prayer-t]').forEach(node=>{if(node.dataset.prayerT==='lead') node.innerHTML=words.lead; else node.textContent=words[node.dataset.prayerT];});
     root.querySelector('[data-open-prayer]').textContent=`2 · ${words.part2} ›`;
@@ -485,11 +472,6 @@
     root.querySelectorAll('[data-go-kind]').forEach(button=>button.addEventListener('click',()=>{kind=button.dataset.goKind;draw();save();root.querySelector('.kind-tabs').scrollIntoView({block:'start'});}));
     drawPrayer();
   }
-  root.querySelector('[data-intro-launch]').addEventListener('click',()=>{introIndex=0;drawIntro();introDialog.showModal();});
-  root.querySelector('[data-intro-close]').addEventListener('click',()=>introDialog.close());
-  root.querySelector('[data-intro-prev]').addEventListener('click',()=>{if(introIndex>0){introIndex--;drawIntro();root.querySelector('#intro-slide-title').focus();}});
-  root.querySelector('[data-intro-next]').addEventListener('click',()=>{if(introIndex<introUi[language].slides.length-1){introIndex++;drawIntro();root.querySelector('#intro-slide-title').focus();}else introDialog.close();});
-  introDialog.addEventListener('click',event=>{if(event.target===introDialog) introDialog.close();});
   root.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>{language=button.dataset.lang;draw();save();}));
   root.querySelectorAll('[data-kind]').forEach(button=>button.addEventListener('click',()=>{kind=button.dataset.kind;draw();save();}));
   root.querySelector('[data-leaf-prev]').addEventListener('click',()=>{if(leaf>0){leaf--;zoom=1;renderLeaf();save();root.querySelector('#prayer-reader').scrollIntoView({block:'start'});}});
@@ -504,7 +486,7 @@
     language=['tt','ru'].includes(urlLanguage)?urlLanguage:next.language==='ru'?'ru':'tt';
     kind=['wudu','ghusl','tayammum'].includes(next.kind)?next.kind:'wudu';
     // A link chosen by the reader takes priority over an older saved widget state.
-    part=['purification','prayer'].includes(urlPart)?urlPart:['purification','prayer'].includes(next.part)?next.part:defaultPart;
+    part=dayParts.includes(urlPart)?urlPart:defaultPart;
     leaf=Number.isInteger(next.leaf)&&next.leaf>=0&&next.leaf<=6?next.leaf:0;
     draw();
   });
