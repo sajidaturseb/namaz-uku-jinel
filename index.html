@@ -42,7 +42,9 @@
   .intro-launch::after { content:'›'; font-size:21px; line-height:1; color:#087e82; }
   .intro-launch:hover,.intro-launch:focus-visible { background:linear-gradient(105deg,#ffdb8a,#fff1c9 68%,#d4f1e8); }
   .intro-lesson { margin:22px 0 30px; }
-  .intro-lesson-heading { margin:0 0 22px; font:700 clamp(34px,5vw,46px)/1.1 Georgia,serif; }
+  .intro-lesson-heading { margin:0 0 14px; font:700 clamp(34px,5vw,46px)/1.1 Georgia,serif; }
+  .intro-return { display:inline-flex; align-items:center; justify-content:center; min-height:49px; margin:0 0 24px; padding:10px 17px; border:2px solid #07565f; border-radius:13px; background:#087e82; color:#fff; box-shadow:0 4px 0 #07565f; text-decoration:none; font-size:18px; font-weight:850; }
+  .intro-return:hover,.intro-return:focus-visible { background:#075f69; }
   .intro-stage { display:grid; gap:20px; }
   .intro-section { position:relative; overflow:hidden; width:100%; padding:clamp(24px,4vw,42px); border-radius:22px; background:radial-gradient(circle at 93% 9%,#bdebe2,transparent 34%),#fffefa; box-shadow:0 5px 0 #80bdb47a; }
   .intro-section:nth-child(2) { background:radial-gradient(circle at 92% 8%,#f9e0a0,transparent 34%),#fffbf1; }
@@ -194,9 +196,9 @@
     </header>
     <main class="guide-body" id="day1-start">
       <h2 class="guide-heading" data-t="heading">Беренче көн</h2>
-      <a class="intro-launch" data-intro-launch data-part="intro" href="?part=intro&amp;lang=tt&amp;v=84657c099b40#day1-start" aria-current="page"><span>Намазның әһәмияте</span></a>
-      <div class="day-part-tabs" role="group" aria-label="Части первого дня" hidden><a href="?part=purification&amp;lang=tt&amp;v=84657c099b40#day1-start" data-part="purification"><b>1</b><span>Пакьләнү</span><i class="part-arrow" aria-hidden="true">›</i></a><a href="?part=prayer&amp;lang=tt&amp;v=84657c099b40#day1-start" data-part="prayer"><b>2</b><span>Ике рәкәгатьле намазга күчәбез</span><i class="part-arrow" aria-hidden="true">›</i></a></div>
-      <div class="intro-lesson" data-part-panel="intro"><h3 class="intro-lesson-heading" data-intro-series>Намазның әһәмияте</h3><div class="intro-stage" data-intro-stage></div><a class="intro-finish" data-intro-finish href="?part=purification&amp;lang=tt&amp;v=84657c099b40#day1-start">Дәресләргә күчәбез ›</a></div>
+      <a class="intro-launch" data-intro-launch data-part="intro" href="?part=intro&amp;lang=tt&amp;v=e3bb833ec9d3#day1-start" aria-current="page"><span>Намазның әһәмияте</span></a>
+      <div class="day-part-tabs" role="group" aria-label="Части первого дня" hidden><a href="?part=purification&amp;lang=tt&amp;v=e3bb833ec9d3#day1-start" data-part="purification"><b>1</b><span>Пакьләнү</span><i class="part-arrow" aria-hidden="true">›</i></a><a href="?part=prayer&amp;lang=tt&amp;v=e3bb833ec9d3#day1-start" data-part="prayer"><b>2</b><span>Ике рәкәгатьле намазга күчәбез</span><i class="part-arrow" aria-hidden="true">›</i></a></div>
+      <div class="intro-lesson" data-part-panel="intro"><h3 class="intro-lesson-heading" data-intro-series>Намазның әһәмияте</h3><a class="intro-return" data-intro-return href="?part=purification&amp;lang=tt&amp;v=e3bb833ec9d3#day1-start">← Дәресләргә кайту</a><div class="intro-stage" data-intro-stage></div><a class="intro-finish" data-intro-finish href="?part=purification&amp;lang=tt&amp;v=e3bb833ec9d3#day1-start">Дәресләргә күчәбез ›</a></div>
       <div data-part-panel="purification" hidden>
       <p class="guide-intro" data-t="intro">Беренче өлеш · Намаз өчен пакьләнү</p>
       <div class="purpose-card"><p data-t="purposeWhy">«Тәһарәтсез кешенең намазын Аллаһ кабул итми, ул тәһарәт алганга кадәр».</p><small class="quote-source" data-t="quoteSource">Бохари, Мөслим</small><p data-t="purposeWays">Пакьләнүнең төрләре: тәһарәт алу (вуду), госел (коену), тәяммүм (туфрак белән мәсех кылу).</p></div>
@@ -204,7 +206,7 @@
       <h3 class="section-title" data-t="section">Пакьләнү</h3>
       <div class="kind-tabs" role="group" aria-label="Виды очищения / Пакьләнү төрләре"><button type="button" data-kind="wudu" aria-pressed="true">Тәһарәт</button><button type="button" data-kind="ghusl" aria-pressed="false">Госел</button><button type="button" data-kind="tayammum" aria-pressed="false">Тәяммүм</button></div>
       <div id="guide-detail" aria-live="polite"></div>
-      <a href="?part=prayer&amp;lang=tt&amp;v=84657c099b40#day1-start" class="part-next" data-open-prayer>2 · Ике рәкәгатьле намаз ›</a>
+      <a href="?part=prayer&amp;lang=tt&amp;v=e3bb833ec9d3#day1-start" class="part-next" data-open-prayer>2 · Ике рәкәгатьле намаз ›</a>
       </div>
       <div data-part-panel="prayer" hidden>
         <p class="guide-intro" data-prayer-t="intro">Икенче өлеш · Ике рәкәгатьле намаз</p>
@@ -229,7 +231,7 @@
           <p class="reader-caption" data-prayer-t="readerCaption">Зурайту өчен «+» басыгыз. Уку өчен битне бармак белән күчерергә мөмкин.</p>
           <div class="reader-nav"><button type="button" data-leaf-prev>‹ <span data-prayer-t="prev">Алдагы бит</span></button><button type="button" data-leaf-next><span data-prayer-t="next">Киләсе бит</span> ›</button></div>
         </div>
-        <a href="?part=purification&amp;lang=tt&amp;v=84657c099b40#day1-start" class="part-next" data-open-purification>← <span data-prayer-t="back">Беренче өлешкә — пакьләнүгә</span></a>
+        <a href="?part=purification&amp;lang=tt&amp;v=e3bb833ec9d3#day1-start" class="part-next" data-open-purification>← <span data-prayer-t="back">Беренче өлешкә — пакьләнүгә</span></a>
       </div>
     </main>
   </div>
@@ -244,7 +246,7 @@
   };
   const introUi = {
     tt: {
-      button:'Намазның әһәмияте', series:'Намазның әһәмияте', close:'Ябу', prev:'Артка', next:'Алга ›', finish:'Дәресләргә күчәбез ›',
+      button:'Намазның әһәмияте', series:'Намазның әһәмияте', backToLessons:'← Дәресләргә кайту', close:'Ябу', prev:'Артка', next:'Алга ›', finish:'Дәресләргә күчәбез ›',
       slides:[
         { eyebrow:'Ни өчен намаз?', title:'Намаз — тормышыбыз нигезе', body:'Намаз — тормышыбыздагы иң мөһим гамәл. Көндәлек мәшәкатьләр күп булса да, Аллаһка гыйбадәт кылуны онытмыйбыз. Намазга вакыт бүлеп, иң мөһименә әйләнеп кайтабыз.', quote:'«Аларга Аллаһыга гына гыйбадәт кылырга һәм Аңа итагать итәргә, дәхи намаз укырга, зәкят бирергә генә кушылган иде. Дөреслектә, хаклыкта таза торганнарның хак дине әнә шулдыр».', source:'Коръән, 98:5' },
         { eyebrow:'Исламның нигезе', title:'Биш вакыт намаз — һәр көннең бурычы', body:'Намаз Исламның биш нигезенең берсе. Биш вакыт намазны уку һәрбер мөселманга фарыз. Аны өйрәнү — бу бурычны аңлап үтәүгә беренче адым.', quote:'«Һәм намазны үтәгез...»', source:'Коръән, Бәкара сүрәсе, 2:43' },
@@ -253,7 +255,7 @@
       ]
     },
     ru: {
-      button:'Значение намаза', series:'Значение намаза', close:'Закрыть', prev:'Назад', next:'Далее ›', finish:'Перейти к урокам ›',
+      button:'Значение намаза', series:'Значение намаза', backToLessons:'← Вернуться к урокам', close:'Закрыть', prev:'Назад', next:'Далее ›', finish:'Перейти к урокам ›',
       slides:[
         { eyebrow:'Зачем нам намаз?', title:'Намаз — основа нашей жизни', body:'Намаз — самое важное дело нашей жизни. Среди повседневных забот мы выделяем время для поклонения Аллаху. Намаз помогает возвращаться к главному и не терять его в круговороте дел.', quote:'«А ведь им было велено лишь поклоняться Аллаху, служа ему искренне, как единобожники, совершать намаз и выплачивать закят. Это — правая вера».', source:'Коран, 98:5' },
         { eyebrow:'Основа ислама', title:'Пять ежедневных намазов — наш долг', body:'Намаз — один из пяти столпов ислама. Совершение пятикратного намаза является фарзом — обязанностью каждого мусульманина. Изучение намаза — первый шаг к осознанному исполнению этой обязанности.', quote:'«И выстаивайте молитву».', source:'Коран, 2:43' },
@@ -383,7 +385,7 @@
   };
   const saved=window.openai?.widgetState?.privateContent;
   const params=new URLSearchParams(window.location.search);
-  const pageVersion='84657c099b40';
+  const pageVersion='e3bb833ec9d3';
   const requestedPart=params.get('part');
   let language=params.get('lang')==='ru'?'ru':saved?.language==='ru'?'ru':'tt', kind=['wudu','ghusl','tayammum'].includes(saved?.kind)?saved.kind:'wudu';
   const dayParts=['intro','purification','prayer'];
@@ -397,6 +399,8 @@
     const words=introUi[language];
     root.querySelector('[data-intro-launch] span').textContent=words.button;
     root.querySelector('[data-intro-series]').textContent=words.series;
+    root.querySelector('[data-intro-return]').textContent=words.backToLessons;
+    root.querySelector('[data-intro-return]').href=`?part=purification&lang=${language}&v=${pageVersion}#day1-start`;
     root.querySelector('[data-intro-stage]').innerHTML=words.slides.map((slide,index)=>`<section class="intro-section" aria-labelledby="intro-title-${index}"><span class="intro-eyebrow">${clean(slide.eyebrow)}</span><h4 id="intro-title-${index}">${clean(slide.title)}</h4><p>${clean(slide.body)}</p><figure class="intro-quote"><blockquote>${clean(slide.quote)}</blockquote><cite>${clean(slide.source)}</cite></figure></section>`).join('');
     root.querySelector('[data-intro-finish]').textContent=words.finish;
     root.querySelector('[data-intro-finish]').href=`?part=purification&lang=${language}&v=${pageVersion}#day1-start`;
