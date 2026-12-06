@@ -27,23 +27,27 @@
   .guide-days strong { background:#fff; color:#075e65; }
   .guide-body { padding:clamp(18px,4vw,38px); background:radial-gradient(circle at 95% 7%,#b8ede5,transparent 32%),var(--pale); font-size:18px; font-weight:600; }
   .guide-heading { margin:0 0 6px; font:700 clamp(34px,5vw,46px)/1.1 Georgia,serif; }
-  .intro-disclosure { margin:14px 0 20px; }
-  .intro-disclosure summary { display:inline-flex; align-items:center; gap:11px; min-height:44px; padding:9px 16px; border:2px solid #bb934c; border-radius:12px; background:#ffe8ad; color:#17464e; box-shadow:0 4px 0 #ad86506b; cursor:pointer; font-size:17px; font-weight:850; list-style:none; }
-  .intro-disclosure summary::-webkit-details-marker { display:none; }
-  .intro-disclosure summary::before { content:'✦'; color:#a13755; }
-  .intro-disclosure summary::after { content:'⌄'; font-size:23px; line-height:1; transition:transform .15s ease; }
-  .intro-disclosure[open] summary::after { transform:rotate(180deg); }
-  .intro-content { margin-top:15px; padding:clamp(16px,3vw,24px); border:2px solid #83c2b6; border-radius:20px; background:#fffefa; box-shadow:0 5px 0 #5ca39b66; }
-  .intro-content h3 { margin:0 0 16px; font:700 clamp(25px,4vw,32px)/1.15 Georgia,serif; }
-  .intro-facts { display:grid; gap:11px; }
-  .intro-facts article { padding:13px 16px; border-left:6px solid #0a8b87; border-radius:12px; background:#eaf8f3; }
-  .intro-facts article:nth-child(2) { border-color:#dbad54; background:#fff3d7; }
-  .intro-facts article:nth-child(3) { border-color:#b54861; background:#fff0ec; }
-  .intro-facts strong { display:block; margin-bottom:4px; color:#0a6670; font-size:15px; }
-  .intro-facts p { margin:0; font-size:19px; font-weight:800; line-height:1.35; }
-  .intro-verse { margin:17px 0 0; padding:14px 16px; border-left:6px solid #b54861; border-radius:12px; background:#fff8e8; }
-  .intro-verse blockquote { margin:0 0 8px; font-size:18px; line-height:1.42; font-weight:750; }
-  .intro-verse cite { color:#8e3850; font-size:14px; font-style:normal; font-weight:850; }
+  .intro-launch { display:inline-flex; align-items:center; gap:11px; width:auto; max-width:100%; min-height:52px; margin:13px 0 20px; padding:9px 17px; border:2px solid #b88d45; border-radius:14px; background:linear-gradient(105deg,#ffe9b9,#fff9e9 70%,#e9f7f2); color:#17464e; box-shadow:0 4px 0 #ad86505c; text-align:left; text-decoration:none; font-size:19px; font-weight:850; }
+  .intro-launch::before { content:'✦'; color:#a13755; font-size:21px; }
+  .intro-launch::after { content:'›'; font-size:24px; line-height:1; color:#087e82; }
+  .intro-launch:hover,.intro-launch:focus-visible { background:linear-gradient(105deg,#ffdb8a,#fff1c9 68%,#d4f1e8); }
+  .intro-lesson { margin:22px 0 30px; }
+  .intro-lesson-heading { margin:0 0 14px; font:700 clamp(34px,5vw,46px)/1.1 Georgia,serif; }
+  .intro-return { display:inline-flex; align-items:center; justify-content:center; min-height:49px; margin:0 0 24px; padding:10px 17px; border:2px solid #07565f; border-radius:13px; background:#087e82; color:#fff; box-shadow:0 4px 0 #07565f; text-decoration:none; font-size:18px; font-weight:850; }
+  .intro-return:hover,.intro-return:focus-visible { background:#075f69; }
+  .intro-stage { display:grid; gap:20px; }
+  .intro-section { position:relative; overflow:hidden; width:100%; padding:clamp(24px,4vw,42px); border-radius:22px; background:radial-gradient(circle at 93% 9%,#bdebe2,transparent 34%),#fffefa; box-shadow:0 5px 0 #80bdb47a; }
+  .intro-section:nth-child(2) { background:radial-gradient(circle at 92% 8%,#f9e0a0,transparent 34%),#fffbf1; }
+  .intro-section:nth-child(3) { background:radial-gradient(circle at 92% 8%,#c7e5ee,transparent 34%),#f6fcfd; }
+  .intro-section:nth-child(4) { background:radial-gradient(circle at 92% 8%,#f5d6d7,transparent 34%),#fff9f7; }
+  .intro-section::after { content:'✦'; position:absolute; right:22px; top:10px; color:#d4b46c66; font-size:74px; pointer-events:none; }
+  .intro-eyebrow { position:relative; z-index:1; display:inline-flex; padding:6px 12px; border-radius:999px; background:#dff3ec; color:#086d70; font-size:15px; font-weight:850; }
+  .intro-section h4 { position:relative; z-index:1; max-width:740px; margin:20px 0 18px; font:700 clamp(32px,5vw,47px)/1.11 Georgia,serif; color:#103b45; }
+  .intro-section p { position:relative; z-index:1; margin:0; font-size:clamp(20px,2.7vw,24px); line-height:1.45; font-weight:700; }
+  .intro-quote { position:relative; z-index:1; margin:26px 0 0; padding:20px 22px; border-left:7px solid #b34558; border-radius:17px; background:#fff1d0; box-shadow:0 4px 0 #e1c48b; }
+  .intro-quote blockquote { margin:0; font-size:clamp(20px,3.2vw,25px); line-height:1.42; font-weight:800; }
+  .intro-quote cite { display:block; margin-top:13px; color:#8b3c4e; font-size:15px; font-style:normal; font-weight:850; }
+  .intro-finish { display:block; margin:26px 0 0; padding:17px 20px; border:2px solid #07565f; border-radius:16px; background:linear-gradient(110deg,#086b72,#11a6a1); color:white; box-shadow:0 5px 0 #07565f; text-align:center; text-decoration:none; font-size:20px; font-weight:850; }
   .guide-intro { margin:0 0 23px; line-height:1.4; max-width:690px; font-size:21px; font-weight:700; }
   .purpose-card { margin:0 0 24px; padding:19px 20px; border:2px solid #dbb66b; border-left:8px solid #bd4960; border-radius:16px; background:linear-gradient(135deg,#fff9e9,#ffffff); box-shadow:0 5px 0 #b99b6390; }
   .purpose-card p { margin:0; font-size:20px; font-weight:800; line-height:1.42; }
@@ -105,6 +109,7 @@
   .next-links small { color:#934455; font-size:14px; font-weight:800; }
   .next-links .next-arrow { flex:0 0 31px; width:31px; height:31px; display:grid; place-items:center; border-radius:9px; background:#b34555; color:#fff; font-size:26px; font-weight:900; line-height:1; }
   .day-part-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:18px 0 25px; }
+  .day-part-tabs[hidden] { display:none !important; }
   .day-part-tabs a { display:flex; align-items:center; gap:7px; min-height:82px; padding:12px 13px; border:2px solid #78bdb7; border-radius:17px; background:#fffefa; color:var(--ink); text-align:left; text-decoration:none; font-size:17px; font-weight:850; line-height:1.2; box-shadow:0 5px 0 #519a9466; touch-action:manipulation; }
   .day-part-tabs a[aria-current='page'] { background:linear-gradient(110deg,#086b72,#11a6a1); border-color:#07565f; color:#fff; box-shadow:0 5px 0 #07565f; }
   .day-part-tabs b { display:inline-grid; flex:0 0 33px; place-items:center; width:33px; height:33px; border-radius:10px; background:#e8bf69; color:#153c44; }
@@ -167,7 +172,8 @@
   .part-next { display:block; width:100%; margin-top:24px; background:#ad3c56; border-color:#8f2846; box-shadow:0 4px 0 #8f2846; }
   @media(max-width:620px) { .guide-cover { min-height:270px; } .rules,.steps,.need-list,.need-list.illustrated { grid-template-columns:1fr; } .guide-title { font-size:42px; } .language-switch button { padding:7px 9px; } .kind-tabs { grid-template-columns:1fr; } .need-list.illustrated li { flex-direction:row; text-align:left; align-items:center; } .need-list.illustrated img { width:98px; height:98px; flex:0 0 98px; } .need-list.illustrated .need-icon { top:6px; left:6px; width:30px; height:30px; font-size:16px; } .steps li:has(.step-picture) { display:grid; grid-template-columns:42px minmax(0,1fr); } .steps li .step-picture { grid-column:1/-1; grid-row:2; width:100%; height:170px; object-fit:contain; border:0; } }
   @media(max-width:620px) { .day-part-tabs a { font-size:15px; } .prayer-layout,.prayer-reader { padding:12px; } .layout-top { gap:2px; margin-bottom:1px; } .layout-lower { gap:1px; } .layout-side { gap:2px; } .layout-leaf { padding:1px; border-radius:5px; } .layout-leaf .leaf-index { top:3px; left:3px; min-width:19px; height:19px; font-size:11px; } .layout-caption { font-size:13px !important; } .reader-top strong { font-size:19px; } .reader-nav button { font-size:15px; } }
-  @media(max-width:370px) { .guide-body { padding:16px; } .need-list li,.rule-column li,.steps li { font-size:17px; } .steps .step-picture { width:80px; height:80px; flex-basis:80px; } }
+  @media(max-width:620px) { .day-part-tabs { grid-template-columns:1fr; gap:12px; } .day-part-tabs a { min-height:76px; padding:13px 16px; font-size:20px; } .day-part-tabs b { flex:0 0 40px; width:40px; height:40px; font-size:20px; } }
+  @media(max-width:370px) { .guide-body { padding:16px; } .need-list li,.rule-column li,.steps li { font-size:17px; } .steps .step-picture { width:80px; height:80px; flex-basis:80px; } .intro-section { padding:21px; } }
 
     html{scroll-behavior:smooth}body{margin:0;background:#eaf8f4}
     .namaz-guide{max-width:900px;margin:0 auto}
@@ -177,6 +183,11 @@
     .day3-section h3{margin:0 0 14px;font:700 clamp(27px,4vw,38px)/1.12 Georgia,serif;color:#0a4850}
     .day3-section p{margin:0 0 13px;font-size:18px;line-height:1.47}
     .day3-section p:last-child{margin-bottom:0}
+    .print-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+    .print-links a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:68px;padding:13px 16px;border:2px solid #0b6971;border-radius:15px;background:linear-gradient(110deg,#086b72,#11a6a1);color:#fff;text-decoration:none;font-size:18px;font-weight:850;line-height:1.2;box-shadow:0 5px 0 #07545b}
+    .print-links a:nth-child(2){background:#fff4d9;border-color:#d6ad65;color:#17464e;box-shadow:0 5px 0 #b58b4f}
+    .print-links a::after{content:'↓';font-size:27px;line-height:1}
+    @media(max-width:480px){.print-links{grid-template-columns:1fr}}
     .verse-card{position:relative;padding:21px 21px 18px;border-left:9px solid #b43e59;border-radius:0 18px 18px 0;background:linear-gradient(125deg,#fff6db,#fffdf6);color:#123f47;box-shadow:0 4px 0 #d7b97d88}
     .verse-card blockquote{margin:0;font-size:clamp(20px,3vw,26px);line-height:1.35;font-weight:850}
     .verse-card cite{display:block;margin-top:11px;font-size:15px;font-style:normal;font-weight:800;color:#8b3853}
@@ -376,6 +387,10 @@
         <div class="reader-controls"><button type="button" data-zoom="out" id="zoom-out" aria-label="Уменьшить">−</button><output id="zoom-value">100%</output><button type="button" data-zoom="in" id="zoom-in" aria-label="Увеличить">+</button></div>
       </section>
       <section class="day3-section" id="recap"><h3 id="recap-heading"></h3><ul class="recap-checks" id="recap-list"></ul></section>
+      <section class="day3-section" id="print-leaves">
+        <h3 id="print-heading"></h3><p id="print-copy"></p>
+        <div class="print-links"><a id="print-tt" href="namaz-leaves-tt.pdf" download></a><a id="print-ru" href="namaz-leaves-ru.pdf" download></a></div>
+      </section>
     </main>
   </div>
 </section>
@@ -431,6 +446,9 @@
       qunutTitle: '«Кунут» догасы',
       qunutIntro: 'Витр намазының өченче рәкәгатендә, рөкүгъка киткәнче укыйбыз. Текстны зурайтып карыйбыз.',
       qunutImage: 'qunut-tt.jpg',
+      printTitle: 'Бастырып чыгару өчен битләр',
+      printCopy: 'Намазны кәгазь мәгълүмат битләре ярдәмендә мөстәкыйль өйрәнергә теләүчеләргә татар һәм рус телләрендә бастырып чыгару өчен комплектлар тәкъдим итәбез. Аларны йөкләп алып, бастырып чыгарып була.',
+      printTt: 'Татарча комплектны йөкләү', printRu: 'Русча комплектны йөкләү',
       recapTitle: 'Өченче көнне кабатлыйбыз',
       recap: ['12 сөннәт рәкәгатенең кайсы фарз намазлары янында укылганын беләбез.', 'Ике һәм дүрт рәкәгатьле сөннәт намазларының аермасын күрсәтәбез.', 'Витр-вәҗибнең өченче рәкәгатен һәм «Кунут» догасын кабатлыйбыз.']
     },
@@ -479,6 +497,9 @@
       qunutTitle: 'Дуа «Кунут»',
       qunutIntro: 'Читаем в третьем ракаате витра до поясного поклона. Текст можно увеличить.',
       qunutImage: 'qunut-ru.jpg',
+      printTitle: 'Листы для печати',
+      printCopy: 'Для тех, кто хочет самостоятельно научиться читать намаз с помощью бумажных информационных листов, мы предлагаем комплекты для печати на татарском и русском языках. Их можно скачать и распечатать.',
+      printTt: 'Скачать на татарском', printRu: 'Скачать на русском',
       recapTitle: 'Повторяем третий день',
       recap: ['Знаем, до и после каких фарз намазов читаем 12 суннат ракаатов.', 'Показываем отличия двух- и четырёхракаатного суннат намаза.', 'Повторяем третий ракаат витра и дуа «Кунут».']
     }
@@ -524,6 +545,8 @@
     $('qunut-image').src = t.qunutImage; $('qunut-image').alt = t.qunutTitle;
     $('recap-heading').textContent = t.recapTitle;
     $('recap-list').innerHTML = t.recap.map(item => `<li>${safe(item)}</li>`).join('');
+    $('print-heading').textContent = t.printTitle; $('print-copy').textContent = t.printCopy;
+    $('print-tt').textContent = t.printTt; $('print-ru').textContent = t.printRu;
     paintZoom();
     window.dispatchEvent(new CustomEvent('day3-language-changed', {detail: {language}}));
   }
