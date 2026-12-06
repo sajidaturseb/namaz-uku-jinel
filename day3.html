@@ -435,7 +435,7 @@
       recap: ['12 сөннәт рәкәгатенең кайсы фарз намазлары янында укылганын беләбез.', 'Ике һәм дүрт рәкәгатьле сөннәт намазларының аермасын күрсәтәбез.', 'Витр-вәҗибнең өченче рәкәгатен һәм «Кунут» догасын кабатлыйбыз.']
     },
     ru: {
-      kicker: 'Электронное пособие', coverTitle: 'Намаз читать<br>легко', coverSubtitle: 'Намаз уку җиңел',
+      kicker: 'Электронное пособие', coverTitle: 'Намаз читать<br>легко', coverSubtitle: 'Пошаговое пособие',
       days: ['Первый день', 'Второй день', 'Третий день'],
       intro: 'Изучаем суннат намазы, затем витр-ваджиб.',
       verse: '«И выстаивайте молитву».', verseSource: 'Коран, 2:43',
@@ -600,21 +600,29 @@
       layoutIntro:'На первом листе показано намерение для этого намаза. Затем раскладываем листы вокруг коврика по порядку.',
       layoutCaption:'Выбираем лист — он откроется крупно ниже.',readerTitle:'Читаем листы по порядку',readerNote:'Увеличиваем кнопкой «+» и перемещаем лист пальцем.',
       leaf:'Лист',tamam:'Тамам',prev:'Предыдущий лист',next:'Следующий лист',niyyah:'Ният',
-      niyyahName:{two:'Иртәнге намазының',four:'Өйлә намазының',witr:'Витр-вәҗиб намазы'},
-      niyyahLine:{two:'2 рәкәгать Сөннәтен укырга ният кылдым',four:'4 рәкәгать Сөннәтен укырга ният кылдым',witr:'Витр-вәҗиб намазын укырга ният кылдым'},
-      niyyahOpening:'Йә Раббым, бары тик Үзеңнең Ризалыгыңны өмет итеп',niyyahQibla:'Йөземне кыйбла тарафына юнәлттем',niyyahEnding:'Халисан Лилләһи Тәгалә',
+      niyyahName:{two:'Утренний намаз',four:'Полуденный намаз',witr:'Витр-ваджиб'},
+      niyyahLine:{two:'Намереваюсь совершить два ракаата сунны.',four:'Намереваюсь совершить четыре ракаата сунны.',witr:'Намереваюсь совершить намаз витр-ваджиб.'},
+      niyyahOpening:'Я Рабби, надеясь только на Твоё довольство',niyyahQibla:'Обращаюсь лицом в сторону киблы.',niyyahEnding:'Искренне ради Аллаха Всевышнего.',
       witrThird:'Третий ракаат витра',witrThirdSteps:['Читаем суру «Фатиха»','Читаем короткую суру','Произносим такбир','До руку читаем дуа «Кунут»'],qunutLink:'Открыть дуа «Кунут» →',
       addedSurah:'Отличие: после «Фатихи» читаем короткую суру.',
-      languageNote:'Текст листов пока на татарском; русский вариант подготовим отдельно.'
+      languageNote:''
     }
   };
   const isChanged=(type,index)=>index===0||(type==='four'&&(index===6||index===8))||(type==='witr'&&index===6);
   const rakaatName=index=>language==='tt'?`${index+1} нче рәкәгать`:`${index+1}-й ракаат`;
+  const localizedLeaf=item=>{
+    if(language!=='ru'||typeof item!=='string') return item;
+    const baseMatch=item.match(/^prayer-leaf-0([1-6])\.jpg$/);
+    if(baseMatch) return `ru-base-${baseMatch[1]}.png`;
+    if(item==='prayer-tamam.jpg') return 'ru-tamam.png';
+    const extraMatch=item.match(/^prayer-(three|four)-0?(\d+)\.jpg$/);
+    return extraMatch?`ru-${extraMatch[1]}-${Number(extraMatch[2])}.png`:item;
+  };
   function customLeaf(item, large=false) {
     const t=copy[language];
     if(item.kind==='witr-third') return large
       ? `<div class="reader-custom-leaf"><span class="custom-number">7</span><h5>${safe(t.witrThird)}</h5>${t.witrThirdSteps.map((s,i)=>`<p class="${i?'highlight':''}">${i+1}. ${safe(s)}</p>`).join('')}<p><a href="#qunut-prayer">${safe(t.qunutLink)}</a></p></div>`
-      : `<strong>${safe(t.witrThird)}</strong><span>«Фатиха» + сүрә</span><span>Тәкбир → «Кунут»</span>`;
+      : `<strong>${safe(t.witrThird)}</strong><span>${language==='ru'?'«Фатиха» + сура':'«Фатиха» + сүрә'}</span><span>${language==='ru'?'Такбир → «Кунут»':'Тәкбир → «Кунут»'}</span>`;
     const name=t.niyyahName[item.type], line=t.niyyahLine[item.type];
     return large
       ? `<div class="reader-custom-leaf"><span class="custom-number">1</span><h5>${safe(t.niyyah)}</h5><p>${safe(t.niyyahOpening)}</p><p>${safe(name)}</p><p class="custom-niyyah">${safe(line)}</p><p>${safe(t.niyyahQibla)}</p><p>${safe(t.niyyahEnding)}</p></div>`
@@ -622,7 +630,7 @@
   }
   function layoutLeaf(type,index) {
     const item=packs[type][index],t=copy[language],last=index===packs[type].length-1,label=last?t.tamam:String(index+1);
-    const content=typeof item==='string'?`<img src="${item}" alt="" loading="lazy">`:customLeaf(item);
+    const content=typeof item==='string'?`<img src="${localizedLeaf(item)}" alt="" loading="lazy">`:customLeaf(item);
     const added=(type==='four'&&(index===6||index===8))||(type==='witr'&&index===6);
     const changeTag=added?`<span class="leaf-change-tag">${safe(t.leafChange[type])}</span>`:'';
     return `<button type="button" class="layout-leaf ${typeof item==='string'?'':'custom-leaf'} ${isChanged(type,index)?'changed-leaf':''}" data-layout-leaf="${index}" aria-label="${safe(t.leaf)} ${safe(label)}${added?' — '+safe(t.leafChange[type]):''}">${content}<span class="leaf-index ${last?'tamam-index':''}">${safe(label)}</span>${changeTag}</button>`;
@@ -635,7 +643,7 @@
     const panel=root.querySelector(`[data-layout-set="${type}"]`),s=state[type],items=packs[type],item=items[s.leaf],t=copy[language],last=s.leaf===items.length-1,title=last?t.tamam:`${t.leaf} ${s.leaf+1}`;
     panel.querySelector('[data-reader-title]').textContent=title;
     const content=panel.querySelector('[data-reader-content]');
-    content.innerHTML=typeof item==='string'?`${type==='four'&&isChanged(type,s.leaf)?`<p class="reader-difference">${safe(t.addedSurah)}</p>`:''}<img src="${item}" alt="${safe(title)}">`:customLeaf(item,true);
+    content.innerHTML=typeof item==='string'?`${type==='four'&&isChanged(type,s.leaf)?`<p class="reader-difference">${safe(t.addedSurah)}</p>`:''}<img src="${localizedLeaf(item)}" alt="${safe(title)}">`:customLeaf(item,true);
     content.style.width=`${s.zoom*100}%`;content.style.margin='auto';
     if(typeof item!=='string') content.querySelector('.reader-custom-leaf').style.fontSize=`${Math.round(s.zoom*24)}px`;
     panel.querySelector('[data-zoom-value]').textContent=`${Math.round(s.zoom*100)}%`;

@@ -280,7 +280,13 @@
     four: ['prayer-four-07.jpg', 'prayer-four-08.jpg', 'prayer-four-09.jpg', 'prayer-four-10.jpg'],
     tamam: 'prayer-tamam.jpg'
   };
-  const sheets = type => [...assets.base, ...assets[type], assets.tamam];
+  const russianAssets = {
+    base: [1, 2, 3, 4, 5, 6].map(i => `ru-base-${i}.png`),
+    three: ['ru-three-7.png', 'ru-three-8.png'],
+    four: ['ru-four-7.png', 'ru-four-8.png', 'ru-four-9.png', 'ru-four-10.png'],
+    tamam: 'ru-tamam.png'
+  };
+  const sheets = type => { const a=language==='ru'?russianAssets:assets; return [...a.base, ...a[type], a.tamam]; };
   const stepImages = ['prayer-qiyam.png', 'prayer-ruku.png', 'prayer-rise.png', 'prayer-sujud.png', 'prayer-sujud.png', 'prayer-rise-from-sujud.png', 'prayer-sit.png'];
   const copy = {
     tt: {
@@ -322,7 +328,7 @@
       prev: 'Алдагы бит', next: 'Киләсе бит', leaf: 'Бит', tamam: 'Тәмам'
     },
     ru: {
-      kicker: 'Электронное пособие', coverTitle: 'Намаз читать<br>легко', coverSubtitle: 'Намаз уку җиңел',
+      kicker: 'Электронное пособие', coverTitle: 'Намаз читать<br>легко', coverSubtitle: 'Пошаговое пособие',
       days: ['Первый день', 'Второй день', 'Третий день'], intro: 'Изучаем обязательные намазы',
       recapTitle: 'Вспоминаем первый день',
       recap: 'Посмотрим, как мы располагали листы двухракаатного намаза вокруг коврика.',
@@ -363,7 +369,8 @@
 
   function miniLeaf(src) { return `<span class="layout-leaf"><img src="${src}" alt="" loading="lazy"></span>`; }
   function paintRecap() {
-    const files = [...assets.base, assets.tamam];
+    const a=language==='ru'?russianAssets:assets;
+    const files = [...a.base, a.tamam];
     $('recap-top').innerHTML = files.slice(0, 4).map(miniLeaf).join('');
     $('recap-left').innerHTML = miniLeaf(files[4]);
     $('recap-right').innerHTML = files.slice(5).map(miniLeaf).join('');
